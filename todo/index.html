@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revivant tasks</title>
+<meta name="description" content="Revivant team task list for the fall demo, by person and week.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .controls { margin: 12px 0 4px; font-size: 15px; }
+  .controls select { font: inherit; }
+  .controls label { margin-right: 16px; }
+  section.group[hidden], ul.tasks > li[hidden] { display: none; }
+  .role { color: var(--muted); margin: 0 0 6px; }
+  .donewhen { margin: 0 0 8px; font-size: 15px; }
+  ul.tasks { list-style: none; padding: 0; }
+  ul.tasks > li { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  ul.tasks input { margin-top: 5px; flex: none; }
+  ul.tasks input:checked + div label { color: var(--muted); text-decoration: line-through; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .count { font-weight: normal; color: var(--muted); font-size: 14px; }
+  #status { margin-top: 24px; }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../">Revivant</a>
+    <a class="link" href="../">Project</a>
+    <a class="link" href="./" aria-current="page">Tasks</a>
+    <a class="link" href="../meetings/">Meetings</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="page">
+      <h1>Tasks</h1>
+      <p class="muted">Task list for the fall demo (7 weeks), split by person. Based on <code>docs/04-work-breakdown.md</code> and <code>docs/05-timeline.md</code>.</p>
+    </header>
+
+    <p id="summary"></p>
+
+    <div class="controls">
+      <label>Week:
+        <select id="week">
+          <option value="0">All</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="hideDone"> Hide finished</label>
+    </div>
+
+    <h2>Working in parallel</h2>
+    <p>Parts depend on each other, so until the real piece is ready everyone works against a mock. For this the contracts (job JSON, project folder layout, coverage file format, REST endpoints) have to be agreed in week 1.</p>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Depends on</th><th>Until then use</th></tr>
+        <tr><td>Viewer needs pipeline output</td><td>A public sample <code>.splat</code></td></tr>
+        <tr><td>Backend needs the real worker</td><td>Fake worker that waits 10-15 s and returns a ready <code>.splat</code></td></tr>
+        <tr><td>Client needs the backend</td><td>Mock API returning fixed JSON</td></tr>
+        <tr><td>Integration needs generation</td><td>Generation is developed separately and connected at the end</td></tr>
+      </table>
+    </div>
+
+    <div id="groups"></div>
+
+    <p id="status" class="muted small"></p>
+    <p><button id="reset" type="button">Clear all ticks</button></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">To change tasks, edit the <code>GROUPS</code> list in <code>todo/index.html</code>.</div>
+</footer>
+
+<script type="module">
+  // Paste your Firebase web app config here. Until you do, ticks are saved in each browser only.
+  const firebaseConfig = {
+    apiKey: "PASTE_HERE",
+    authDomain: "PASTE_HERE",
+    databaseURL: "PASTE_HERE",
+    projectId: "PASTE_HERE",
+    appId: "PASTE_HERE"
+  };
+
+  const REPO = "https://github.com/dilaraerbenzer/cs491-revivant";
+
+  // Edit this list to change the tasks. Every task id must be unique and stay stable,
+  // because ticks are stored by id. week: 1-7, or a range like [4, 5].
+  // issue: issue number in the cs491-revivant repo (optional).
+  const GROUPS = [
+    {
+      id: "all", name: "Everyone", role: "Shared setup and rituals",
+      tasks: [
+        { id: "all-repo", week: 1, text: "Set up the monorepo (client / viewer / server / worker / generation / docs), protect main, turn on the PR template. No direct pushes; every PR is reviewed by one person." },
+        { id: "all-contracts", week: 1, text: "Write and accept the contracts: job JSON, project folder layout, coverage file format, REST endpoints (docs/03, contracts/*.json)." },
+        { id: "all-pairs", week: 1, text: "Agree review pairs (Furkan K. ↔ Dilara, M. Furkan ↔ Berke, Gökay ↔ Berke) and a weekly meeting slot." },
+        { id: "all-gpu", week: 1, text: "Agree GPU time slots: pipeline and generation share one GPU and never run at the same time." },
+        { id: "all-challenge", week: 1, text: "Start the challenge log and add an entry whenever a real problem gets solved." },
+        { id: "all-docs", week: [5, 6], text: "Document your own component: README, setup, how to test it." },
+        { id: "all-segment", week: 6, text: "Prepare your 1-2 minute demo segment: your code, your tools, a difficulty, a lesson." },
+        { id: "all-freeze", week: 7, text: "Code freeze and at least two full timed rehearsals." }
+      ]
+    },
+    {
+      id: "wp1", name: "Furkan Kırat", role: "WP1 · Reconstruction pipeline", dir: "/worker",
+      done: "A job handed over by the backend turns a room into a viewable .splat.",
+      tasks: [
+        { id: "wp1-data", week: 1, text: "Capture and organise the demo room: a comprehensive set and a sparse subset (everyone needs this in week 1)." },
+        { id: "wp1-env", week: 1, text: "Reproducible environment with CUDA, PyTorch, gsplat, COLMAP, ffmpeg; run gsplat's own example once." },
+        { id: "wp1-manual", week: 1, text: "Run the whole chain by hand once on the demo room and hand the first .splat to Gökay." },
+        { id: "wp1-help", week: [1, 2], text: "Help Dilara set up SAM and the diffusion model (same GPU, same CUDA problems).", with: "Dilara" },
+        { id: "wp1-script", week: 2, text: "One-command script: photo folder → frame extraction and filtering → COLMAP → gsplat → .ply. Settings in a config file." },
+        { id: "wp1-export", week: 2, text: "Convert .ply → .splat and write a compressed copy for the viewer." },
+        { id: "wp1-worker", week: 3, text: "Turn the script into a worker: read job JSON, report progress in status.json, exit cleanly with an error code on failure, write per-stage reports." },
+        { id: "wp1-coverage", week: 5, stretch: true, text: "Simple coverage map from camera and visibility information." }
+      ]
+    },
+    {
+      id: "wp2", name: "Dilara Erbenzer", role: "WP2 · Generation (research spike)", dir: "/generation",
+      done: "A prompt produces a sample result for one object, even if it is not integrated.",
+      tasks: [
+        { id: "wp2-setup", week: 1, issue: 19, text: "Install SAM and a diffusion inpainting model locally; measure and record VRAM use and time." },
+        { id: "wp2-plan", week: 1, issue: 12, text: "Define the standalone experiment (one scene, one object) and the results-recording format." },
+        { id: "wp2-sam", week: 2, issue: 13, text: "Click a point on a render or photo and get a mask from SAM." },
+        { id: "wp2-inpaint", week: [2, 3], issue: 14, text: "Mask + prompt → generated image, with reproducible settings." },
+        { id: "wp2-views", week: 3, issue: 15, text: "Try several viewpoints and document the cross-view inconsistency." },
+        { id: "wp2-gonogo", week: 3, issue: 16, text: "Mid-term go/no-go: if mask + prompt generation does not work, in the demo we show what we set up, what result we got and where it got stuck." },
+        { id: "wp2-layer", week: [4, 5], issue: 17, stretch: true, text: "Save generated content as a separate layer file in a format the viewer can load." },
+        { id: "wp2-writeup", week: 6, issue: 18, text: "README, findings write-up, challenge log entries and demo segment." }
+      ]
+    },
+    {
+      id: "wp3", name: "Muhammet Furkan Demir", role: "WP3 · Backend and infrastructure", dir: "/server",
+      done: "Upload → job → result file URL flows through the API.",
+      tasks: [
+        { id: "wp3-skeleton", week: 1, text: "Skeleton: framework, DB schema (users, projects, notes, viewpoints, jobs), docker compose, health endpoint." },
+        { id: "wp3-auth", week: 1, text: "Simple auth: one role, token based." },
+        { id: "wp3-fake", week: 1, text: "Fake worker that follows the status contract: waits 10-15 s, then returns a ready .splat." },
+        { id: "wp3-crud", week: 2, text: "Project CRUD and file upload. Originals are stored unchanged." },
+        { id: "wp3-queue", week: 2, text: "Job queue: created → queued → running → done / failed. One job at a time for the single GPU; restartable." },
+        { id: "wp3-logs", week: 2, text: "Logging with IDs, stages, durations and error codes only. Never prompt text or note contents." },
+        { id: "wp3-notes", week: 4, text: "Notes and viewpoints endpoints (Berke can take some of these).", with: "Berke" },
+        { id: "wp3-setup", week: 6, text: "One-machine setup documented end to end; permissions enforced on the server." }
+      ]
+    },
+    {
+      id: "wp4", name: "Gökay Nuray", role: "WP4 · 3D viewer", dir: "/viewer",
+      done: "A real .splat runs smoothly in the browser and the 3D coordinate of a clicked point can be read.",
+      tasks: [
+        { id: "wp4-base", week: 1, text: "Pick an existing open-source web splat renderer and get it running with a sample .splat (writing one from scratch is too risky this term). Stay within WebGL 2.0." },
+        { id: "wp4-camera", week: 1, text: "First-person camera (WASD + mouse) with sensible limits." },
+        { id: "wp4-props", week: 2, text: "Embeddable props interface the client can use, e.g. <Viewer src notes viewpoints coverage>." },
+        { id: "wp4-pick", week: 2, text: "3D point picking (for notes) and note markers." },
+        { id: "wp4-views", week: 3, text: "Save and restore viewpoints." },
+        { id: "wp4-coverage", week: 5, text: "Show coverage and generated regions with a different colour or transparency." },
+        { id: "wp4-genlayer", week: 5, stretch: true, text: "Load Dilara's generated layer into the viewer.", with: "Dilara" }
+      ]
+    },
+    {
+      id: "wp5", name: "Berke Halavurt", role: "WP5 · Web app and demo lead", dir: "/client",
+      done: "A new user can log in, open a project, upload photos and see the result, with no help from us.",
+      tasks: [
+        { id: "wp5-mock", week: 1, text: "Pick the frontend framework, build the app skeleton against a mock API." },
+        { id: "wp5-screens", week: 1, text: "Login, project list and new project screens." },
+        { id: "wp5-story", week: 1, text: "Draft the demo storyboard and the survey questions." },
+        { id: "wp5-upload", week: 2, text: "Upload screen: multiple files, progress bar, error messages." },
+        { id: "wp5-status", week: 2, text: "Job status screen (polling is enough; WebSocket later)." },
+        { id: "wp5-embed", week: 3, text: "Embed the viewer in the page.", with: "Gökay" },
+        { id: "wp5-notes", week: 4, text: "Note-taking UI, connected to the API." },
+        { id: "wp5-genpanel", week: 5, text: "Generation panel skeleton: select a region, write a prompt, show the result." },
+        { id: "wp5-survey", week: 5, text: "Launch the survey with a short video and summarise the results." },
+        { id: "wp5-demo", week: [6, 7], text: "Demo script, rehearsal calendar, backup recording of the full flow and the evidence package." }
+      ]
+    },
+    {
+      id: "int", name: "Integration sessions", role: "Done together by the two people involved, in one sitting. Not left for the last week.",
+      tasks: [
+        { id: "int-api", week: 3, text: "Backend ↔ client: swap the mock API for the real one.", with: "M. Furkan + Berke" },
+        { id: "int-worker", week: 3, text: "Backend ↔ worker: swap the fake worker for the real pipeline.", with: "Furkan K. + M. Furkan" },
+        { id: "int-viewer", week: 4, text: "Client ↔ viewer: navigate a real .splat embedded in the app.", with: "Gökay + Berke" },
+        { id: "int-e2e", week: 4, text: "End to end on the demo room: upload → job → viewer." }
+      ]
+    }
+  ];
+
+  const weeksOf = t => Array.isArray(t.week) ? t.week : [t.week];
+  const weekLabel = t => { const w = weeksOf(t); return w.length > 1 ? "weeks " + w[0] + "-" + w[w.length - 1] : "week " + w[0]; };
+  const inWeek = (t, w) => { const r = weeksOf(t); return w >= r[0] && w <= r[r.length - 1]; };
+
+  const KEY = "revivant-todo-ticks-v2";
+  const SHARED = !Object.values(firebaseConfig).some(v => v.includes("PASTE"));
+  const statusEl = document.getElementById("status");
+  const weekSel = document.getElementById("week");
+  const hideBox = document.getElementById("hideDone");
+  const boxes = {};
+  let ticks = {};
+  let fb = null;
+
+  if (SHARED) {
+    try {
+      const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+      fb = { ...dbMod, db: dbMod.getDatabase(appMod.initializeApp(firebaseConfig)) };
+      statusEl.textContent = "Connecting...";
+    } catch (e) {
+      statusEl.textContent = "Couldn't start Firebase, check the config.";
+    }
+  } else {
+    try { ticks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ticks = {}; }
+    statusEl.textContent = "Ticks are only saved in your browser for now (no Firebase config yet).";
+  }
+
+  function showError() { statusEl.textContent = "Couldn't reach the database."; }
+
+  function setTick(id, value) {
+    ticks[id] = value;
+    if (fb) fb.set(fb.ref(fb.db, "ticks/" + id), value).catch(showError);
+    else { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} }
+    update();
+  }
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  const root = document.getElementById("groups");
+  GROUPS.forEach(g => {
+    const sec = el("section", "group");
+    sec.id = g.id;
+    const h = el("h2", null, g.name + " ");
+    const count = el("span", "count");
+    h.append(count);
+    sec.append(h);
+    const role = el("p", "role", g.role);
+    if (g.dir) { role.append(", "); role.append(el("code", null, g.dir)); }
+    sec.append(role);
+    if (g.done) { const d = el("p", "donewhen"); d.append(el("b", null, "Done when: ")); d.append(g.done); sec.append(d); }
+
+    const ul = el("ul", "tasks");
+    g.tasks.forEach(t => {
+      const li = el("li");
+      const box = el("input");
+      box.type = "checkbox";
+      box.id = "t-" + t.id;
+      box.checked = !!ticks[t.id];
+      box.addEventListener("change", () => setTick(t.id, box.checked));
+      boxes[t.id] = box;
+      const body = el("div");
+      const label = el("label", null, t.text);
+      label.htmlFor = box.id;
+      const meta = el("div", "meta");
+      const parts = [weekLabel(t)];
+      if (t.with) parts.push("with " + t.with);
+      if (t.stretch) parts.push("stretch goal");
+      meta.append(parts.join(" · "));
+      if (t.issue) {
+        meta.append(" · ");
+        const a = el("a", null, "#" + t.issue);
+        a.href = REPO + "/issues/" + t.issue;
+        meta.append(a);
+      }
+      body.append(label, meta);
+      li.append(box, body);
+      li._task = t;
+      ul.append(li);
+    });
+    sec.append(ul);
+    g._sec = sec; g._ul = ul; g._count = count;
+    root.append(sec);
+  });
+
+  try { const s = JSON.parse(localStorage.getItem(KEY + "-view")) || {}; weekSel.value = String(s.week || 0); hideBox.checked = !!s.hideDone; } catch (e) {}
+  function saveView() { try { localStorage.setItem(KEY + "-view", JSON.stringify({ week: +weekSel.value, hideDone: hideBox.checked })); } catch (e) {} }
+  weekSel.addEventListener("change", () => { saveView(); applyFilters(); });
+  hideBox.addEventListener("change", () => { saveView(); applyFilters(); });
+
+  function applyFilters() {
+    const week = +weekSel.value;
+    GROUPS.forEach(g => {
+      let shown = 0;
+      [...g._ul.children].forEach(li => {
+        const t = li._task;
+        const visible = (!week || inWeek(t, week)) && !(hideBox.checked && ticks[t.id]);
+        li.hidden = !visible;
+        if (visible) shown++;
+      });
+      g._sec.hidden = shown === 0;
+    });
+  }
+
+  function update() {
+    let total = 0, done = 0;
+    GROUPS.forEach(g => {
+      const n = g.tasks.length;
+      const d = g.tasks.filter(t => ticks[t.id]).length;
+      total += n; done += d;
+      g._count.textContent = "(" + d + "/" + n + ")";
+    });
+    document.getElementById("summary").textContent = done + " of " + total + " tasks done.";
+    applyFilters();
+  }
+
+  function syncBoxes() { Object.keys(boxes).forEach(id => { boxes[id].checked = !!ticks[id]; }); }
+
+  document.getElementById("reset").addEventListener("click", () => {
+    if (fb) {
+      if (!confirm("This clears the ticks for everyone. Continue?")) return;
+      fb.remove(fb.ref(fb.db, "ticks")).catch(showError);
+    } else {
+      ticks = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      syncBoxes();
+      update();
+    }
+  });
+
+  update();
+
+  if (fb) {
+    fb.onValue(fb.ref(fb.db, "ticks"), snap => {
+      ticks = snap.val() || {};
+      syncBoxes();
+      update();
+      statusEl.textContent = "Ticks are shared with everyone who opens this page.";
+    }, showError);
+  }
+</script>
+</body>
+</html>

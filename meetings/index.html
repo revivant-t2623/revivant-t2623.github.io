@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revivant meetings</title>
+<meta name="description" content="Weekly meeting notes of the Revivant team: status, blockers, decisions and action items.">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<style>
+  .list { padding-left: 22px; }
+  .list a[aria-current="true"] { font-weight: bold; color: var(--ink); text-decoration: none; }
+  article.note { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
+  article.note h1 { font-size: 22px; margin: 8px 0; }
+  article.note h2 { font-size: 18px; }
+  article.note pre { background: var(--soft); padding: 8px; overflow-x: auto; }
+  article.note table { display: block; overflow-x: auto; }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../">Revivant</a>
+    <a class="link" href="../">Project</a>
+    <a class="link" href="../todo/">Tasks</a>
+    <a class="link" href="./" aria-current="page">Meetings</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="page">
+      <h1>Meeting notes</h1>
+      <p class="muted">Notes from our weekly meetings: status of each part, blockers, decisions, action items.</p>
+    </header>
+
+    <ul class="list" id="list" aria-label="Meetings"></ul>
+    <article class="note" id="note" aria-live="polite"><p class="muted">Loading...</p></article>
+
+    <h2>How to add notes</h2>
+    <ol>
+      <li>Copy <a href="notes/TEMPLATE.md"><code>meetings/notes/TEMPLATE.md</code></a> to <code>meetings/notes/YYYY-MM-DD.md</code> and fill it in.</li>
+      <li>Add an entry to <code>meetings/notes/index.json</code>, e.g. <code>{ "file": "2026-12-08.md", "date": "2026-12-08", "title": "Contracts and owners" }</code></li>
+      <li>Open a PR. Decisions also go to <code>docs/09-decision-log.md</code> in the project repo.</li>
+    </ol>
+    <p class="muted small">This site is public, so don't put personal info from survey or interview participants here.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Revivant, team T2623</div>
+</footer>
+
+<script>
+  const listEl = document.getElementById("list");
+  const noteEl = document.getElementById("note");
+  let meetings = [];
+
+  function fmtDate(iso) {
+    const d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function renderMarkdown(text) {
+    if (window.marked && window.DOMPurify) {
+      noteEl.innerHTML = DOMPurify.sanitize(marked.parse(text, { gfm: true, breaks: true }));
+    } else {
+      const pre = document.createElement("pre");
+      pre.textContent = text;
+      noteEl.replaceChildren(pre);
+    }
+  }
+
+  function renderEmpty() {
+    noteEl.innerHTML = "";
+    const h = document.createElement("p"); h.textContent = "No meeting notes added yet.";
+    const p = document.createElement("p"); p.className = "muted";
+    p.textContent = "See below for how to add one.";
+    noteEl.append(h, p);
+  }
+
+  async function show(file) {
+    [...listEl.querySelectorAll("a")].forEach(a => a.setAttribute("aria-current", String(a.dataset.file === file)));
+    noteEl.innerHTML = '<p class="muted">Loading...</p>';
+    try {
+      const res = await fetch("notes/" + encodeURIComponent(file), { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      renderMarkdown(await res.text());
+    } catch (e) {
+      noteEl.innerHTML = "";
+      const p = document.createElement("p");
+      p.textContent = "Could not load " + file + ". Check that the file exists in meetings/notes/.";
+      noteEl.append(p);
+    }
+  }
+
+  function route() {
+    if (!meetings.length) return renderEmpty();
+    const want = decodeURIComponent(location.hash.slice(1));
+    const m = meetings.find(m => m.date === want || m.file === want) || meetings[0];
+    show(m.file);
+  }
+
+  async function init() {
+    try {
+      const res = await fetch("notes/index.json", { cache: "no-cache" });
+      meetings = await res.json();
+    } catch (e) { meetings = []; }
+    meetings.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    meetings.forEach(m => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + (m.date || m.file);
+      a.dataset.file = m.file;
+      a.textContent = m.date + (m.title ? " - " + m.title : "");
+      li.append(a);
+      listEl.append(li);
+    });
+    if (!meetings.length) {
+      listEl.hidden = true;
+    }
+    route();
+  }
+
+  window.addEventListener("hashchange", route);
+  init();
+</script>
+</body>
+</html>
