@@ -135,6 +135,7 @@
   <button class="btn" id="next" title="Next page">&#9654;</button>
   <button class="btn" id="newPage" hidden>+ new page</button>
   <button class="btn" id="editBtn" hidden>edit</button>
+  <button class="btn" id="delPage" hidden title="Delete this page">tear out page</button>
   <button class="btn" id="signIn">sign in</button>
 </div>
 <div class="topbar"><span id="status"></span></div>
@@ -233,6 +234,7 @@ function render() {
   $("newPage").hidden = !user;
   $("editBtn").hidden = !user || !pages.length;
   $("editBtn").textContent = editing ? "done" : "edit";
+  $("delPage").hidden = !user || !editing || !pages.length;
   $("signIn").textContent = user ? "sign out" : "sign in";
 
   const p = pages[index];
@@ -407,6 +409,21 @@ function drawingEditor(b) {
 $("prev").addEventListener("click", async () => { if (editing) await saveNow(); index--; render(); });
 $("next").addEventListener("click", async () => { if (editing) await saveNow(); index++; render(); });
 $("editBtn").addEventListener("click", async () => { if (editing) await saveNow(); editing = !editing; render(); });
+$("delPage").addEventListener("click", async () => {
+  const p = pages[index];
+  if (!p || !confirm("Tear out this page? It's deleted for good.")) return;
+  clearTimeout(saveTimer);
+  if (!LOCAL) {
+    try { await fb.remove(fb.ref(fb.db, BOOK + "/" + p.id)); }
+    catch (e) { setStatus("not deleted: " + (e.code || e.message)); return; }
+  }
+  pages.splice(index, 1);
+  if (LOCAL) localStorage.setItem(LOCAL_KEY, JSON.stringify(pages));
+  index = Math.min(index, pages.length - 1);
+  editing = false;
+  setStatus("page torn out");
+  render();
+});
 $("newPage").addEventListener("click", async () => {
   if (!fb && !LOCAL) return;
   if (editing) await saveNow();
