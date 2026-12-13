@@ -7,12 +7,7 @@
 <link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
   <!-- Same theme as dilaraerbenzer.github.io (Macabre Cells) -->
   <link rel="stylesheet" href="macabre.css">
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <style>
-    #log .body ul { margin: 0 0 8px; padding-left: 18px; }
-    #log .body code { color: var(--accent); }
-    #log .body h3 { margin-top: 8px; }
     .site-header .btn.back { margin-top: 4px; }
     .avatar { padding: 0; }
     .diary-btn { margin-top: 2px; }
@@ -22,7 +17,11 @@
     .commits li { padding: 4px 0; border-bottom: 1px dotted var(--edge-dim); }
     .commits li:last-child { border-bottom: 0; }
     .commits .when { color: var(--text-dim); font-size: 10px; }
-    .commits .repo { color: var(--accent); font-size: 10px; }
+    .summaries { list-style: none; margin: 0 0 4px; padding: 0; }
+    .summaries li { padding: 6px 0; border-bottom: 1px dotted var(--edge-dim); }
+    .summaries li:last-child { border-bottom: 0; }
+    .summaries .line { color: var(--text-dim); font-size: 11px; margin-top: 2px; }
+    .sub { margin: 10px 0 2px; color: var(--accent); font-size: 11px; }
     .commits code { color: var(--accent); }
     .muted-note { color: var(--text-dim); font-style: italic; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
@@ -84,25 +83,26 @@
     </div>
 
     <!-- ===================== RIGHT COLUMN ===================== -->
-    <!-- Entries come from log.md: every "## " heading becomes its own box. -->
+    <!-- Short versions only. The full logbook is in entries/, all commits in commits/. -->
     <div class="col-right">
-      <div id="log" data-style="boxes">
-        <div class="ms-box"><div class="body"><p>Summoning entries&hellip;</p></div></div>
-      </div>
-
-      <!-- Filled from commits.json (refresh it with update_commits.py) -->
-      <div class="ms-box">
-        <div class="bar">Dilara's Commits &middot; Project</div>
+      <div class="ms-box" id="summary">
+        <div class="bar">Latest entries</div>
         <div class="body">
-          <p class="muted-note">cs491-revivant, the Revivant code</p>
-          <ul class="commits" data-repo="project"><li>Loading&hellip;</li></ul>
+          <p class="muted-note" id="entryCount">Summoning entries&hellip;</p>
+          <ul class="summaries" id="summaries"></ul>
+          <p><a class="btn" href="entries/">Read the whole logbook &raquo;</a></p>
         </div>
       </div>
+
       <div class="ms-box">
-        <div class="bar">Dilara's Commits &middot; Website</div>
+        <div class="bar">Latest commits</div>
         <div class="body">
-          <p class="muted-note">revivant-t2623.github.io, this team site</p>
-          <ul class="commits" data-repo="website"><li>Loading&hellip;</li></ul>
+          <p class="muted-note"><span data-count="project">…</span> in the project &middot; <span data-count="website">…</span> on this website</p>
+          <p class="sub">Project &middot; cs491-revivant</p>
+          <ul class="commits" data-repo="project" data-limit="3"><li>Loading&hellip;</li></ul>
+          <p class="sub">Website &middot; revivant-t2623.github.io</p>
+          <ul class="commits" data-repo="website" data-limit="3"><li>Loading&hellip;</li></ul>
+          <p><a class="btn" href="commits/">See all commits &raquo;</a></p>
         </div>
       </div>
     </div>
@@ -114,33 +114,33 @@
   </footer>
 
   <script src="macabre.js"></script>
-  <script src="../logbook.js"></script>
+  <script src="commits.js"></script>
   <script>
+    // Latest few logbook entries: the heading plus its first line, linking into entries/.
     (async () => {
-      const lists = [...document.querySelectorAll(".commits[data-repo]")];
-      let commits = [];
-      try {
-        commits = await fetch("commits.json", { cache: "no-cache" }).then(r => r.json());
-      } catch (e) {
-        lists.forEach(ul => { ul.innerHTML = "<li>Could not load commits.json.</li>"; });
-        return;
-      }
-      lists.forEach(ul => {
-        ul.replaceChildren();
-        const mine = commits.filter(c => c.repo === ul.dataset.repo);
-        mine.forEach(c => {
-          const li = document.createElement("li");
-          const a = document.createElement("a");
-          a.href = c.url; a.textContent = c.subject;
-          const meta = document.createElement("div");
-          meta.innerHTML = '<span class="when"></span> &middot; <code></code>';
-          meta.querySelector(".when").textContent =
-            new Date(c.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-          meta.querySelector("code").textContent = c.hash;
-          li.append(a, meta);
-          ul.append(li);
-        });
-        if (!mine.length) ul.innerHTML = "<li>No commits yet.</li>";
+      const list = document.getElementById("summaries"), count = document.getElementById("entryCount");
+      let text = "";
+      try { text = await fetch("log.md", { cache: "no-cache" }).then(r => r.ok ? r.text() : ""); } catch (e) {}
+      const entries = text.split(/^## /m).slice(1).map(chunk => {
+        const [title, ...rest] = chunk.split("\n");
+        const first = rest.find(l => /^\s*-\s+\S/.test(l)) || rest.find(l => l.trim()) || "";
+        const line = first.replace(/^\s*-\s+/, "").replace(/\s*\(#[^)]*\)\s*$/, "").replace(/[*`]/g, "").replace(/:$/, "").trim();
+        return { title: title.trim(), line, date: (title.match(/^\d{4}-\d{2}-\d{2}/) || [""])[0] };
+      });
+      if (!entries.length) { count.textContent = "Could not load the logbook."; return; }
+      const oldest = entries[entries.length - 1].date;
+      count.textContent = entries.length + " entries since " +
+        new Date(oldest + "T12:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" }) + ", newest first";
+      entries.slice(0, 5).forEach(e => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "entries/#" + e.date;
+        a.textContent = e.title;
+        const p = document.createElement("div");
+        p.className = "line";
+        p.textContent = e.line.length > 140 ? e.line.slice(0, 137) + "…" : e.line;
+        li.append(a, p);
+        list.append(li);
       });
     })();
   </script>

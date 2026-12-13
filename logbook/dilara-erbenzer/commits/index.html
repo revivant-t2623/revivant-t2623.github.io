@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commits — Dilara's Logbook — Revivant</title>
+  <link rel="icon" href="../../../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../macabre.css">
+  <style>
+    .profile.single { grid-template-columns: 1fr; }
+    #log .body ul { margin: 0 0 8px; padding-left: 18px; }
+    #log .body code { color: var(--accent); }
+    #log .ms-box { scroll-margin-top: 12px; }
+    .commits { list-style: none; margin: 0; padding: 0; }
+    .commits li { padding: 4px 0; border-bottom: 1px dotted var(--edge-dim); }
+    .commits li:last-child { border-bottom: 0; }
+    .commits .when { color: var(--text-dim); font-size: 10px; }
+    .commits code { color: var(--accent); }
+    .muted-note { color: var(--text-dim); font-style: italic; }
+    .site-header .btn.back { margin-top: 4px; }
+    .site-header .btn.back:hover { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../">Dilara's Logbook</a>
+    <p class="tagline">All my commits &middot; newest first</p>
+    <a class="btn back" href="../">&laquo; Back to my logbook</a>
+  </header>
+
+  <div class="profile single">
+    <div class="col-right">
+      <!-- Filled from ../commits.json (refresh it with update_commits.py) -->
+      <div class="ms-box">
+        <div class="bar">Project &middot; <span data-count="project">…</span> commits</div>
+        <div class="body">
+          <p class="muted-note">cs491-revivant, the Revivant code</p>
+          <ul class="commits" data-repo="project" data-src="../commits.json"><li>Loading&hellip;</li></ul>
+        </div>
+      </div>
+      <div class="ms-box">
+        <div class="bar">Website &middot; <span data-count="website">…</span> commits</div>
+        <div class="body">
+          <p class="muted-note">revivant-t2623.github.io, this team site</p>
+          <ul class="commits" data-repo="website"><li>Loading&hellip;</li></ul>
+        </div>
+      </div>
+      <p><a class="btn" href="../">&laquo; Back to my logbook</a></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="flourish">&#10013; &#9734; &#10013;</div>
+    <p>Dilara Erbenzer &middot; Revivant, team T2623 &middot; theme from <a href="https://dilaraerbenzer.github.io">Macabre Cells</a></p>
+  </footer>
+
+  <script src="../macabre.js"></script>
+  <script src="../commits.js"></script>
+</body>
+</html>

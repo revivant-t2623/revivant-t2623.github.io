@@ -1,5 +1,5 @@
 // Renders ./log.md into #log. Needs marked and DOMPurify loaded first.
-// Every "## " heading in log.md starts a new entry.
+// Every "## " heading in log.md starts a new entry. data-src="../log.md" reads it from elsewhere.
 // <div id="log" data-style="boxes"> splits the entries into separate .ms-box boxes
 // (used by the themed logbook); otherwise the Markdown is rendered as one article.
 (async function () {
@@ -8,7 +8,7 @@
 
   let text;
   try {
-    const res = await fetch("log.md", { cache: "no-cache" });
+    const res = await fetch(host.dataset.src || "log.md", { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     text = await res.text();
   } catch (e) {
@@ -35,6 +35,8 @@
     const box = title => {
       const b = document.createElement("div");
       b.className = "ms-box";
+      const date = title.match(/^\d{4}-\d{2}-\d{2}/);
+      if (date) b.id = date[0];                            // lets other pages link to an entry
       const bar = document.createElement("div");
       bar.className = "bar";
       bar.textContent = title;

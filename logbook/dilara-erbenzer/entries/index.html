@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entries — Dilara's Logbook — Revivant</title>
+  <link rel="icon" href="../../../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../macabre.css">
+  <style>
+    .profile.single { grid-template-columns: 1fr; }
+    #log .body ul { margin: 0 0 8px; padding-left: 18px; }
+    #log .body code { color: var(--accent); }
+    #log .ms-box { scroll-margin-top: 12px; }
+    .commits { list-style: none; margin: 0; padding: 0; }
+    .commits li { padding: 4px 0; border-bottom: 1px dotted var(--edge-dim); }
+    .commits li:last-child { border-bottom: 0; }
+    .commits .when { color: var(--text-dim); font-size: 10px; }
+    .commits code { color: var(--accent); }
+    .muted-note { color: var(--text-dim); font-style: italic; }
+    .site-header .btn.back { margin-top: 4px; }
+    .site-header .btn.back:hover { text-decoration: none; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../">Dilara's Logbook</a>
+    <p class="tagline">All entries &middot; newest first</p>
+    <a class="btn back" href="../">&laquo; Back to my logbook</a>
+  </header>
+
+  <div class="profile single">
+    <div class="col-right">
+      <!-- Every "## " heading in ../log.md becomes its own box, with the date as its id. -->
+      <div id="log" data-style="boxes" data-src="../log.md">
+        <div class="ms-box"><div class="body"><p>Summoning entries&hellip;</p></div></div>
+      </div>
+      <p><a class="btn" href="../">&laquo; Back to my logbook</a></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="flourish">&#10013; &#9734; &#10013;</div>
+    <p>Dilara Erbenzer &middot; Revivant, team T2623 &middot; theme from <a href="https://dilaraerbenzer.github.io">Macabre Cells</a></p>
+  </footer>
+
+  <script src="../macabre.js"></script>
+  <script src="../../logbook.js"></script>
+  <script>
+    // jump to the entry in the link (#2026-12-07) once the boxes exist
+    const goTo = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); };
+    const prev = window.onLogRendered;
+    window.onLogRendered = host => { if (prev) prev(host); goTo(); };
+  </script>
+</body>
+</html>
