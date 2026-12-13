@@ -36,6 +36,10 @@ Newest entries first. Issue numbers refer to the cs491-revivant repo. Commit has
 - Added the demo tasks to the team task list (`2b3eeb3`) and the meeting notes so far (`66514e6`).
 - Re-sent the GitHub invite to Muhammet Furkan.
 
+## 2026-12-02 - Generation work starts
+- Worked on the generation part locally, issue by issue: environment and pinned models first, then the experiment plan.
+- Checked in on the rest of the team's progress before the weekend meeting.
+
 ## 2026-11-28 - Work split for the demo
 - Ran the Saturday meeting where we split the implementation into five parts. I took **generation** (SAM + diffusion inpainting).
 - Pinned the demo requirements from the course page so everyone knows what we have to show.
@@ -49,6 +53,14 @@ Newest entries first. Issue numbers refer to the cs491-revivant repo. Commit has
 - Opened the PSD document and shared the guideline and the new deadline (23 Nov).
 - Asked that the content is written by us, not generated, after the presentation turned out generic.
 - Second instructor meeting at 22:00 (notes on the meetings page).
+
+## 2026-11-11 - Midterm week
+- Midterm week, so no separate team meeting. We all attended the CS491 seminar.
+- Followed up on the interview tasks from 29 Oct (Berke's municipality contact, AFAD's answer) so the findings would be ready for the PSD.
+
+## 2026-11-04 - Demand evidence
+- Asked everyone to finish their 29 Oct tasks before our meeting. Moved the meeting to in person after the seminar, then cancelled it when half the team couldn't stay, and asked for updates in the chat instead.
+- Collected the updates: MyHeritage Deep Nostalgia (100M+ users) from Furkan K. as demand evidence, Berke's municipality contact, and AFAD's reply via Muhammet Furkan (no unit that could help; aid organisations in the region focus on physical help).
 
 ## 2026-10-31 - Website and task list
 - Created the team website repo and the first task list page (`01cffa2`, `36daa6f`, `e3e7192`).
