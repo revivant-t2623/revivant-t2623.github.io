@@ -31,7 +31,7 @@
   .editor .row > div { flex: 1; }
   .editor .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
   .editor .danger { margin-left: auto; color: #b3263b; }
-  #status { font-size: 14px; color: var(--muted); }
+  #status, .noteStatus { font-size: 14px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -56,6 +56,7 @@
     <div class="editbar" id="editbar" hidden>
       <button type="button" id="editIntro">Edit page text</button>
       <button type="button" id="addMeeting">+ Add meeting</button>
+      <button type="button" id="importFiles" hidden>Replace saved notes with these drafts</button>
       <span id="status"></span>
     </div>
     <div class="editor" id="introEditor" hidden>
@@ -82,6 +83,7 @@
       <div class="actions">
         <button type="button" id="saveNote">Save</button>
         <button type="button" id="cancelNote">Cancel</button>
+        <span class="noteStatus" id="noteStatus"></span>
         <button type="button" id="deleteNote" class="danger">Delete meeting</button>
       </div>
       <p class="muted small">The preview below updates while you type.</p>
@@ -119,8 +121,9 @@ let notes = {};            // date -> { date, title, md }
 let fromFiles = true;      // true until the database holds the notes
 let current = null;        // date of the meeting being shown
 let canEdit = false;
+const FILES_PREVIEW = new URLSearchParams(location.search).has("files");  // ?files shows the repo's Markdown drafts
 
-const setStatus = t => { statusEl.textContent = t; };
+const setStatus = t => { statusEl.textContent = t; $("noteStatus").textContent = t; };
 const md = text => (window.marked && window.DOMPurify)
   ? DOMPurify.sanitize(marked.parse(text || "", { gfm: true, breaks: true }))
   : (() => { const p = document.createElement("p"); p.textContent = text || ""; return p.outerHTML; })();
@@ -145,7 +148,7 @@ async function load() {
   if (fb) {
     try { db = (await fb.get(fb.ref(fb.db, "meetings"))).val(); } catch (e) { db = null; }
   }
-  if (db && db.notes) {
+  if (db && db.notes && !FILES_PREVIEW) {
     notes = db.notes; fromFiles = false;
   } else {
     await loadFromFiles(); fromFiles = true;
@@ -176,6 +179,8 @@ function renderPage() {
   });
   listEl.hidden = !sorted().length;
   $("editbar").hidden = !canEdit;
+  $("importFiles").hidden = !(canEdit && FILES_PREVIEW);
+  if (FILES_PREVIEW && !statusEl.textContent) statusEl.textContent = "Preview: these are the drafts from the repo, not the saved notes.";
 }
 
 function show(date) {
@@ -192,6 +197,11 @@ function show(date) {
 
 function route() {
   const list = sorted();
+  if (dirty() && !confirm("You have unsaved changes to this meeting. Leave it anyway? (They stay saved as a draft in this browser.)")) {
+    history.replaceState(null, "", "#" + (current || ""));
+    return;
+  }
+  writeDraft();
   closeNoteEditor();
   if (!list.length) return show(null);
   const want = decodeURIComponent(location.hash.slice(1)).replace(/\.md$/, "");
@@ -201,13 +211,15 @@ function route() {
 // ---------- saving ----------
 async function ensureInDatabase() {
   // first save: copy what the page currently shows (the Markdown files) into the database
+  if (FILES_PREVIEW) throw new Error("this is the drafts preview. Use \"Replace saved notes with these drafts\", or open the page without ?files to edit");
   if (!fromFiles) return;
   await fb.set(fb.ref(fb.db, "meetings"), { page, notes });
   fromFiles = false;
 }
 
 async function guarded(work) {
-  if (!fb || !user) return false;
+  if (!fb) { setStatus("not saved: couldn't reach the database"); return false; }
+  if (!user) { setStatus("not saved: sign in first (button at the top right)"); return false; }
   setStatus("saving…");
   try {
     await work();
@@ -215,7 +227,7 @@ async function guarded(work) {
     return true;
   } catch (e) {
     setStatus(e.code === "PERMISSION_DENIED"
-      ? "not saved: this account can't edit (user id " + user.uid + ")"
+      ? "not saved: the database refused it. Check the \"meetings\" rule in Firebase (your user id: " + user.uid + "). Your text is kept as a draft in this browser."
       : "not saved: " + (e.code || e.message));
     return false;
   }
@@ -238,8 +250,32 @@ $("saveIntro").addEventListener("click", async () => {
 
 // one meeting
 let editingNew = false;
+let original = null;       // what the editor opened with, to tell whether anything changed
+
+// Unsaved text is kept in this browser while you type, so a failed save, a reload
+// or a closed tab doesn't lose it. It is offered back the next time you open the same meeting.
+const DRAFT_KEY = "revivant-meeting-draft";
+const draftTarget = () => editingNew ? "new" : current;
+const fields = () => ({ date: $("noteDate").value, title: $("noteTitle").value, md: $("noteText").value });
+const dirty = () => !$("noteEditor").hidden && original && JSON.stringify(fields()) !== JSON.stringify(original);
+function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (e) { return null; } }
+function writeDraft() {
+  if (!dirty()) return;
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ target: draftTarget(), at: new Date().toISOString(), ...fields() })); } catch (e) {}
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+["noteDate", "noteTitle", "noteText"].forEach(id => $(id).addEventListener("input", writeDraft));
+window.addEventListener("beforeunload", e => { if (dirty()) { writeDraft(); e.preventDefault(); e.returnValue = ""; } });
+
 function openNoteEditor(m, isNew) {
   editingNew = isNew;
+  original = { date: m.date || "", title: m.title || "", md: m.md || "" };
+  const draft = readDraft();
+  if (draft && draft.target === (isNew ? "new" : m.date) &&
+      (draft.md !== original.md || draft.title !== original.title || draft.date !== original.date) &&
+      confirm("You have unsaved changes to this meeting from " + new Date(draft.at).toLocaleString() + ". Restore them?")) {
+    m = { date: draft.date, title: draft.title, md: draft.md };
+  }
   $("noteDate").value = m.date || "";
   $("noteTitle").value = m.title || "";
   $("noteText").value = m.md || "";
@@ -253,7 +289,40 @@ function closeNoteEditor() { $("noteEditor").hidden = true; }
 
 $("editNote").addEventListener("click", () => { if (notes[current]) openNoteEditor(notes[current], false); });
 $("noteText").addEventListener("input", () => { noteEl.innerHTML = md($("noteText").value); });
-$("cancelNote").addEventListener("click", () => { closeNoteEditor(); show(current); });
+
+// While editing, show the new date / title in the list right away (saved only on Save),
+// and keep a "# Meeting - YYYY-MM-DD (Day)" heading at the top of the notes in step with the date.
+const DAY = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" });
+function previewListEntry() {
+  const date = $("noteDate").value, title = $("noteTitle").value.trim();
+  let a = listEl.querySelector('a[aria-current="true"]');
+  if (editingNew) {
+    a = listEl.querySelector("a[data-new]");
+    if (!a) {
+      const li = document.createElement("li");
+      a = document.createElement("a");
+      a.dataset.new = "1";
+      a.setAttribute("aria-current", "true");
+      li.append(a); listEl.prepend(li); listEl.hidden = false;
+    }
+  }
+  if (a) a.textContent = (date || "????-??-??") + (title ? " - " + title : "") + " (not saved)";
+}
+$("noteTitle").addEventListener("input", previewListEntry);
+$("noteDate").addEventListener("input", () => {
+  const date = $("noteDate").value;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const ta = $("noteText");
+    const next = ta.value.replace(/^# Meeting - \d{4}-\d{2}-\d{2}( \([^)\n]*\))?/, "# Meeting - " + date + " (" + DAY(date) + ")");
+    if (next !== ta.value) { ta.value = next; noteEl.innerHTML = md(next); }
+  }
+  previewListEntry();
+});
+$("cancelNote").addEventListener("click", () => {
+  if (dirty() && !confirm("Throw away your changes to this meeting?")) return;
+  clearDraft();
+  closeNoteEditor(); renderPage(); show(current);
+});
 $("addMeeting").addEventListener("click", async () => {
   const date = new Date().toISOString().slice(0, 10);
   let template = "";
@@ -275,6 +344,7 @@ $("saveNote").addEventListener("click", async () => {
     await fb.update(fb.ref(fb.db), changes);
   });
   if (!ok) return;
+  clearDraft();
   if (moving) delete notes[current];
   notes[date] = m;
   closeNoteEditor();
@@ -297,13 +367,24 @@ if (fb) {
   fb.onAuthStateChanged(fb.auth, u => {
     user = u;
     canEdit = !!u;                     // the database rules decide who can really save
-    if (!u) { closeNoteEditor(); $("introEditor").hidden = true; }
+    if (!u) { writeDraft(); closeNoteEditor(); $("introEditor").hidden = true; }
+    const draft = u && readDraft();
+    if (draft) setStatus("unsaved draft waiting for " + (draft.target === "new" ? "a new meeting" : draft.target) + ": open that meeting's editor to restore it");
     renderPage();
     show(current);
   });
 }
 
 window.addEventListener("hashchange", route);
+$("importFiles").addEventListener("click", async () => {
+  if (!confirm("Replace every saved meeting note with the drafts shown here? Notes you only changed in the browser will be overwritten.")) return;
+  const now = new Date().toISOString();
+  const next = {};
+  Object.values(notes).forEach(m => { next[m.date] = { ...m, updated: now }; });
+  const ok = await guarded(async () => { await fb.set(fb.ref(fb.db, "meetings/notes"), next); });
+  if (ok) location.href = location.pathname + location.hash;
+});
+
 await load();
 </script>
 <script type="module" src="../assets/nav-auth.js"></script>
