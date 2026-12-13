@@ -131,8 +131,10 @@
 <div class="topbar">
   <a class="btn" href="../">&laquo; Back to my logbook</a>
   <span class="spacer"></span>
+  <button class="btn" id="first" title="First page">&#9664;&#9664;</button>
   <button class="btn" id="prev" title="Previous page">&#9664;</button>
   <button class="btn" id="next" title="Next page">&#9654;</button>
+  <button class="btn" id="last" title="Last page">&#9654;&#9654;</button>
   <button class="btn" id="newPage" hidden>+ new page</button>
   <button class="btn" id="editBtn" hidden>edit</button>
   <button class="btn" id="delPage" hidden title="Delete this page">tear out page</button>
@@ -231,6 +233,8 @@ function render() {
   pageEl.classList.toggle("editing", editing);
   $("prev").disabled = index <= 0;
   $("next").disabled = index >= pages.length - 1;
+  $("first").disabled = $("prev").disabled;
+  $("last").disabled = $("next").disabled;
   $("newPage").hidden = !user;
   $("editBtn").hidden = !user || !pages.length;
   $("editBtn").textContent = editing ? "done" : "edit";
@@ -408,6 +412,8 @@ function drawingEditor(b) {
 // ---------- controls ----------
 $("prev").addEventListener("click", async () => { if (editing) await saveNow(); index--; render(); });
 $("next").addEventListener("click", async () => { if (editing) await saveNow(); index++; render(); });
+$("first").addEventListener("click", async () => { if (editing) await saveNow(); index = 0; render(); });
+$("last").addEventListener("click", async () => { if (editing) await saveNow(); index = pages.length - 1; render(); });
 $("editBtn").addEventListener("click", async () => { if (editing) await saveNow(); editing = !editing; render(); });
 $("delPage").addEventListener("click", async () => {
   const p = pages[index];
