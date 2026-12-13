@@ -1,6 +1,6 @@
 # Logbook: Dilara Erbenzer
 
-Newest entries first. Each `## ` heading is one entry. Issue numbers refer to the cs491-revivant repo.
+Newest entries first. Issue numbers refer to the cs491-revivant repo.
 
 ## 2026-12-07 - Generation spike, first full pass
 - Set up the generation environment: pinned SAM and inpainting models, VRAM and time check. (#19)

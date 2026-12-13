@@ -46,9 +46,13 @@
 
     <h2>Deadlines</h2>
     <ul>
+      <li><b>Tue 15 Dec, 22:00</b>: meeting with the instructor about the analysis report (online).</li>
+      <li><b>Wed 16 Dec, 19:30</b>: weekly meeting (online).</li>
+      <li><b>Wed 16 Dec, 23:59</b>: analysis report first draft.</li>
       <li><b>Fri 18 Dec, 10:00</b>: Analysis and Requirements Report due.</li>
+      <li><b>Fri 18 Dec, night</b>: survey done, results summarised for the demo.</li>
       <li><b>Sat 19 Dec</b>: demo implementation done, code freeze.</li>
-      <li><b>Mon 21 Dec</b>: demo.</li>
+      <li><b>Mon 21 Dec, 15:40-16:00</b>: demo.</li>
     </ul>
     <p>The day-by-day plan for this is under <a href="#final">Final stretch</a>. Anything from the weekly plan that isn't done by Sat 19 Dec is cut from the demo or shown as work in progress.</p>
 
@@ -98,22 +102,24 @@
   // issue: issue number in the cs491-revivant repo (optional).
   const GROUPS = [
     {
-      id: "final", name: "Final stretch", role: "14-21 Dec: report on the 18th, demo on the 21st",
+      id: "final", name: "Final stretch", role: "14-21 Dec: report on the 18th, demo on the 21st at 15:40",
       done: "Report submitted by Fri 18 Dec 10:00, the demo runs end to end from one machine and has been rehearsed twice.",
       tasks: [
         { id: "fin-cut", date: "Mon 14 Dec", text: "Go through every open task and decide: finish by Sat 19 Dec, or cut and present as next semester. Write the cut list down." },
         { id: "fin-report-split", date: "Mon 14 Dec", text: "Split the Analysis and Requirements Report into sections, following the course template, and give each section an owner." },
+        { id: "fin-instructor", date: "Tue 15 Dec, 22:00", text: "Meeting with the instructor about the analysis report. Bring the section split and open questions." },
         { id: "fin-report-diagrams", date: "Tue 15 - Wed 16 Dec", text: "Report diagrams and mockups: use case, class / object model, dynamic models (sequence / activity), UI mockups. Each one by the person whose part it describes." },
-        { id: "fin-report-draft", date: "Wed 16 Dec", text: "Full report draft in one shared document, discussed at the Wednesday meeting." },
+        { id: "fin-report-draft", date: "Wed 16 Dec, 23:59", text: "Full first draft of the report in one shared document. Go through it at the weekly meeting (19:30) and finish by midnight." },
         { id: "fin-e2e", date: "Wed 16 Dec", text: "End to end on the demo room at least once: login → project → upload → job → viewer." },
         { id: "fin-report-review", date: "Thu 17 Dec", text: "Each section read by someone other than its author; fix references, figure numbers and formatting; export the PDF." },
         { id: "fin-report-submit", date: "Fri 18 Dec, before 10:00", text: "Submit the report. Aim for Thursday night so there is time if the upload has problems." },
+        { id: "fin-survey", date: "Fri 18 Dec, night", text: "Survey done: close it, summarise the results (charts and a few quotes) for the demo slides." },
         { id: "fin-freeze", date: "Sat 19 Dec", text: "Code freeze: everything merged to main, demo machine set up from a clean checkout." },
         { id: "fin-precompute", date: "Sat 19 Dec", text: "Pre-compute the demo scene and record a full backup video of the flow." },
         { id: "fin-slides", date: "Sat 19 Dec", text: "Slides draft following docs/06-demo-plan.md: problem, architecture, live flow, one segment per person, survey, team process, lessons, next semester." },
         { id: "fin-evidence", date: "Sat 19 Dec", text: "Evidence package: screenshots, datasets, stage reports, git stats, challenge log, meeting notes, survey results." },
         { id: "fin-rehearse", date: "Sun 20 Dec", text: "Two full timed rehearsals on the demo machine; decide who drives, who narrates and who answers which questions." },
-        { id: "fin-demo", date: "Mon 21 Dec", text: "Demo." }
+        { id: "fin-demo", date: "Mon 21 Dec, 15:40-16:00", text: "Demo (20 minutes). Be set up on the demo machine well before 15:40." }
       ]
     },
     {

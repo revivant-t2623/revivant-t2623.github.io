@@ -1,6 +1,13 @@
 [
  {
   "repo": "website",
+  "hash": "3b688bf",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/3b688bf5260a858c0447ac12b0212b4ad8e0e2c5",
+  "date": "2026-12-13T20:01:38+03:00",
+  "subject": "Add sign-in to the site nav and share one Firebase setup across pages"
+ },
+ {
+  "repo": "website",
   "hash": "93387c5",
   "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/93387c57fcfaff226925d962f34e0e3431ab2ee8",
   "date": "2026-12-13T19:58:11+03:00",
