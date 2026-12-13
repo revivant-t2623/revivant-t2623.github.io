@@ -61,3 +61,6 @@ li { margin: 3px 0; }
 
 footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 16px 0 32px; }
 nav.top .brand img { vertical-align: -3px; margin-right: 7px; }
+nav.top button.auth { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); border-radius: 3px; padding: 0 8px; color: var(--muted); cursor: pointer; }
+nav.top button.auth:hover { color: var(--ink); border-color: var(--muted); }
+nav.top button.auth[hidden] { display: none; }

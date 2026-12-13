@@ -32,8 +32,6 @@
   .editor .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
   .editor .danger { margin-left: auto; color: #b3263b; }
   #status { font-size: 14px; color: var(--muted); }
-  .owner { font-size: 13px; }
-  .owner button { font: inherit; background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -96,11 +94,11 @@
 </main>
 
 <footer class="site">
-  <div class="wrap">Revivant, team T2623 · <span class="owner"><button type="button" id="signIn">editor sign in</button></span></div>
+  <div class="wrap">Revivant, team T2623</div>
 </footer>
 
 <script type="module">
-import { firebaseConfig, FIREBASE_SDK } from "../assets/firebase-config.js";
+import { getFirebase } from "../assets/firebase.js";
 
 // Meeting notes live in the Realtime Database under /meetings:
 //   meetings/page              { intro, footer }   Markdown shown above / below the list
@@ -129,15 +127,7 @@ const md = text => (window.marked && window.DOMPurify)
 const sorted = () => Object.values(notes).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
 // ---------- loading ----------
-try {
-  const [appMod, dbMod, authMod] = await Promise.all([
-    import(FIREBASE_SDK + "/firebase-app.js"),
-    import(FIREBASE_SDK + "/firebase-database.js"),
-    import(FIREBASE_SDK + "/firebase-auth.js"),
-  ]);
-  const app = appMod.initializeApp(firebaseConfig);
-  fb = { ...dbMod, ...authMod, db: dbMod.getDatabase(app), auth: authMod.getAuth(app) };
-} catch (e) { fb = null; }
+try { fb = await getFirebase(); } catch (e) { fb = null; }
 
 async function loadFromFiles() {
   notes = {};
@@ -302,29 +292,20 @@ $("deleteNote").addEventListener("click", async () => {
   route();
 });
 
-// ---------- sign in ----------
-$("signIn").addEventListener("click", async () => {
-  if (!fb) return;
-  try {
-    if (user) await fb.signOut(fb.auth);
-    else await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider());
-  } catch (e) { alert("Sign-in failed: " + (e.code || e.message)); }
-});
+// ---------- signed-in editors (sign in with the button in the nav) ----------
 if (fb) {
   fb.onAuthStateChanged(fb.auth, u => {
     user = u;
     canEdit = !!u;                     // the database rules decide who can really save
-    $("signIn").textContent = u ? "sign out (" + (u.displayName || "editor") + ")" : "editor sign in";
     if (!u) { closeNoteEditor(); $("introEditor").hidden = true; }
     renderPage();
     show(current);
   });
-} else {
-  $("signIn").hidden = true;
 }
 
 window.addEventListener("hashchange", route);
 await load();
 </script>
+<script type="module" src="../assets/nav-auth.js"></script>
 </body>
 </html>

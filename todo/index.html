@@ -88,17 +88,7 @@
 </footer>
 
 <script type="module">
-  // Firebase project revivant-t2623 (Realtime Database in europe-west1).
-  // The web API key is a public identifier, not a secret; access is controlled by the database rules.
-  const firebaseConfig = {
-    apiKey: "AIzaSyCaOeJ0MU60acg07GPMoaG-WFwkACPC9v0",
-    authDomain: "revivant-t2623.firebaseapp.com",
-    databaseURL: "https://revivant-t2623-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "revivant-t2623",
-    storageBucket: "revivant-t2623.firebasestorage.app",
-    messagingSenderId: "133694615235",
-    appId: "1:133694615235:web:21ddf73131216a5a1cbc76"
-  };
+  import { getFirebase } from "../assets/firebase.js";
 
   const REPO = "https://github.com/dilaraerbenzer/cs491-revivant";
 
@@ -226,7 +216,7 @@
   const inWeek = (t, w) => { if (w === "f") return !!t.date; if (t.date) return false; const r = weeksOf(t); return w >= r[0] && w <= r[r.length - 1]; };
 
   const KEY = "revivant-todo-ticks-v2";
-  const SHARED = !Object.values(firebaseConfig).some(v => v.includes("PASTE"));
+  const SHARED = true;
   const statusEl = document.getElementById("status");
   const weekSel = document.getElementById("week");
   const hideBox = document.getElementById("hideDone");
@@ -236,9 +226,7 @@
 
   if (SHARED) {
     try {
-      const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-      const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-      fb = { ...dbMod, db: dbMod.getDatabase(appMod.initializeApp(firebaseConfig)) };
+      fb = await getFirebase();
       statusEl.textContent = "Connecting...";
     } catch (e) {
       statusEl.textContent = "Couldn't start Firebase, check the config.";
@@ -361,5 +349,6 @@
     }, showError);
   }
 </script>
+<script type="module" src="../assets/nav-auth.js"></script>
 </body>
 </html>

@@ -151,7 +151,7 @@
 </div>
 
 <script type="module">
-import { firebaseConfig, FIREBASE_SDK } from "../../../assets/firebase-config.js";
+import { getFirebase, signIn, signOut } from "../../../assets/firebase.js";
 
 const BOOK = "diary/dilara-erbenzer/pages";
 // ?local opens a private scratch copy kept only in this browser (no sign-in, nothing published).
@@ -175,13 +175,7 @@ const prettyDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefin
 
 // ---------- Firebase ----------
 if (!LOCAL) try {
-  const [appMod, dbMod, authMod] = await Promise.all([
-    import(FIREBASE_SDK + "/firebase-app.js"),
-    import(FIREBASE_SDK + "/firebase-database.js"),
-    import(FIREBASE_SDK + "/firebase-auth.js"),
-  ]);
-  const app = appMod.initializeApp(firebaseConfig);
-  fb = { ...dbMod, ...authMod, db: dbMod.getDatabase(app), auth: authMod.getAuth(app) };
+  fb = await getFirebase();
 } catch (e) {
   setStatus("couldn't reach the diary store");
 }
@@ -426,8 +420,8 @@ $("newPage").addEventListener("click", async () => {
 $("signIn").addEventListener("click", async () => {
   if (!fb) return;
   try {
-    if (user) { if (editing) await saveNow(); await fb.signOut(fb.auth); }
-    else await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider());
+    if (user) { if (editing) await saveNow(); await signOut(); }
+    else await signIn();
   } catch (e) { setStatus("sign-in failed: " + (e.code || e.message)); }
 });
 window.addEventListener("beforeunload", e => { if (saveTimer && statusEl.textContent === "writing…") { e.preventDefault(); } });
