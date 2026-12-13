@@ -1,6 +1,48 @@
 [
  {
   "repo": "website",
+  "hash": "7b2d934",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/7b2d9341d1068f832c956ea5fc3e7c086cce2f26",
+  "date": "2026-12-13T21:52:20+03:00",
+  "subject": "Split Dilara's logbook: summaries on the main page, full entries and commits on subpages"
+ },
+ {
+  "repo": "website",
+  "hash": "b3bbad5",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/b3bbad5e245cfcc240bdd1b15bbf68898ff47bde",
+  "date": "2026-12-13T21:50:46+03:00",
+  "subject": "Let Dilara tear pages out of her diary"
+ },
+ {
+  "repo": "website",
+  "hash": "580febd",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/580febd0cb09917e1fa143a0235f5126b448d394",
+  "date": "2026-12-13T21:46:30+03:00",
+  "subject": "Add missing weeks to Dilara's logbook"
+ },
+ {
+  "repo": "website",
+  "hash": "5f6f2d3",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/5f6f2d3047cd2288965494e84e1575d20ee25b92",
+  "date": "2026-12-13T21:38:26+03:00",
+  "subject": "Fill in Dilara's logbook from commits and the group chat"
+ },
+ {
+  "repo": "website",
+  "hash": "184db8f",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/184db8fb4ef43637900118579e0fb762a3e54b08",
+  "date": "2026-12-13T21:22:38+03:00",
+  "subject": "Fill in meeting notes from the group chat, add drafts preview and unsaved-text drafts"
+ },
+ {
+  "repo": "website",
+  "hash": "5d1f649",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/5d1f6490d668d6ff106a36657dc9daf6059ec6c3",
+  "date": "2026-12-13T20:21:15+03:00",
+  "subject": "Add this week's meetings, report draft, survey and demo time to deadlines"
+ },
+ {
+  "repo": "website",
   "hash": "3b688bf",
   "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/3b688bf5260a858c0447ac12b0212b4ad8e0e2c5",
   "date": "2026-12-13T20:01:38+03:00",
