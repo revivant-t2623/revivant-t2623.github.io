@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dilara's Diary — Revivant</title>
+<link rel="icon" href="../../../assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../macabre.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap">
+<style>
+  :root {
+    --paper: #f5eedb;
+    --paper-edge: #e3d7b8;
+    --ink: #2b2a33;
+    --rule: #b9cde0;
+    --margin: #e39a9a;
+    --line: 32px;          /* one ruled line */
+    --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  }
+  body { font-size: 12px; }
+  [hidden] { display: none !important; }   /* .btn sets display, so hidden needs this */
+
+  .topbar { max-width: 820px; margin: 14px auto 0; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .topbar .spacer { flex: 1; }
+  .topbar .btn { margin: 0; padding: 5px 12px; }
+  .topbar .btn:hover { text-decoration: none; }
+  .topbar .btn[disabled] { opacity: .4; cursor: default; }
+  #status { color: var(--bar-text); font-family: var(--pixel); font-size: 9px; min-height: 12px; }
+
+  /* ---------- the book ---------- */
+  .book {
+    position: relative;
+    max-width: 820px;
+    margin: 12px auto 30px;
+    padding: 0 12px;
+  }
+  .page {
+    position: relative;
+    min-height: 720px;
+    padding: calc(var(--line) * 2) 40px calc(var(--line) * 2) 92px;
+    color: var(--ink);
+    font-family: var(--hand);
+    font-size: 25px;
+    line-height: var(--line);
+    background:
+      /* red margin line */
+      linear-gradient(90deg, transparent 72px, var(--margin) 72px, var(--margin) 74px, transparent 74px),
+      /* ruled lines */
+      repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px), var(--rule) var(--line)),
+      var(--paper);
+    background-position: 0 0, 0 calc(var(--line) * 2 - 7px), 0 0;   /* rules sit just under the writing */
+    border-radius: 3px 10px 10px 3px;
+    box-shadow:
+      inset 18px 0 22px -14px rgba(0,0,0,.35),   /* curve into the spine */
+      4px 4px 0 var(--paper-edge), 8px 8px 0 #d6c9a6, /* page stack */
+      12px 14px 26px rgba(0,0,0,.5);
+  }
+  /* stitched spine */
+  .page::before {
+    content: ""; position: absolute; left: 22px; top: 18px; bottom: 18px; width: 2px;
+    background: repeating-linear-gradient(180deg, #4b3f2f 0 10px, transparent 10px 20px);
+    opacity: .55;
+  }
+  /* ribbon bookmark */
+  .ribbon { position: absolute; right: 70px; top: -6px; width: 22px; height: 110px; background: #1f8a46;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+  .page-date { position: absolute; top: calc(var(--line) * 0.5); right: 112px; font-size: 24px; color: #5a4b6a; }
+  input.page-date { font: inherit; font-size: 22px; color: #5a4b6a; background: rgba(255,255,255,.35);
+                    border: 1px dashed #b8a98a; border-radius: 3px; padding: 0 6px; height: 30px; }
+  .page-no { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 20px; color: #8a7d68; }
+  .page h1.title { font-family: var(--hand); font-size: 36px; font-weight: 600; margin: 0 0 var(--line); line-height: var(--line); color: #1d5e35; }
+  .page input.title { width: 100%; font: 600 36px/var(--line) var(--hand); color: #1d5e35; border: 0; background: transparent; padding: 0; margin: 0 0 var(--line); height: var(--line); }
+  .empty { color: #8a7d68; }
+
+  /* blocks */
+  .block { position: relative; margin: 0 0 var(--line); }
+  .block .text { white-space: pre-wrap; word-wrap: break-word; }
+  .block textarea.text {
+    display: block; width: 100%; border: 0; resize: none; overflow: hidden; background: transparent;
+    font: inherit; line-height: var(--line); color: var(--ink); padding: 0; margin: 0; outline: none;
+  }
+  .editing .block { outline: 1px dashed rgba(31,138,70,.35); outline-offset: 4px; }
+
+  /* code: a taped-in card */
+  .code-card {
+    position: relative; background: #12201a; color: #c9f5d6; border-radius: 3px; padding: 14px 16px 12px;
+    font: 13px/1.55 Menlo, Consolas, monospace; transform: rotate(-.4deg);
+    box-shadow: 2px 3px 6px rgba(0,0,0,.35);
+  }
+  .code-card::before { content: ""; position: absolute; top: -10px; left: 40%; width: 90px; height: 20px;
+                       background: rgba(240,230,170,.75); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .code-card pre { margin: 0; white-space: pre; overflow-x: auto; }
+  .code-card .lang { position: absolute; right: 10px; top: 4px; font-size: 10px; color: #6fd08f; }
+  .code-card textarea, .code-card input {
+    width: 100%; background: transparent; color: inherit; border: 0; font: inherit; outline: none; padding: 0;
+  }
+  .code-card textarea { resize: vertical; min-height: 90px; white-space: pre; }
+  .code-card input { color: #6fd08f; font-size: 11px; margin-bottom: 6px; border-bottom: 1px dashed #2f5a3c; }
+
+  /* drawing */
+  .drawing img, .drawing canvas { display: block; max-width: 100%; }
+  .drawing canvas { width: 100%; touch-action: none; cursor: crosshair; background: rgba(255,255,255,.25); border: 1px dashed #b8a98a; }
+  .pens { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font: 12px var(--sans); color: #5a4b3a; }
+  .pens button.swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #8a7d68; cursor: pointer; padding: 0; }
+  .pens button.swatch.on { box-shadow: 0 0 0 2px #1f8a46; }
+  .pens .small { font: 11px var(--sans); padding: 2px 8px; cursor: pointer; background: #efe5cc; border: 1px solid #b8a98a; color: #4b3f2f; }
+  .pens .small.on { background: #1f8a46; color: #fff; border-color: #1f8a46; }
+
+  /* little per-block tools while editing */
+  .tools { position: absolute; right: -34px; top: 0; display: flex; flex-direction: column; gap: 3px; }
+  .tools button { width: 26px; height: 24px; font: 12px var(--sans); cursor: pointer; background: #efe5cc; border: 1px solid #b8a98a; color: #4b3f2f; padding: 0; }
+  .tools button:hover { background: #1f8a46; color: #fff; }
+
+  .add-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--line); }
+  .add-row button { font: 600 22px var(--hand); background: transparent; border: 1px dashed #8a7d68; color: #1d5e35; padding: 0 14px; cursor: pointer; border-radius: 3px; }
+  .add-row button:hover { background: rgba(31,138,70,.1); }
+
+  .help { max-width: 820px; margin: 0 auto 30px; padding: 0 12px; color: var(--text); }
+  .help code { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .page { padding-left: 64px; padding-right: 36px; font-size: 22px; }
+    .page { background-position: -26px 0, 0 calc(var(--line) * 2 - 7px), 0 0; }
+    .page-date { right: 64px; font-size: 20px; }
+    .ribbon { right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="btn" href="../">&laquo; Back to my logbook</a>
+  <span class="spacer"></span>
+  <button class="btn" id="prev" title="Previous page">&#9664;</button>
+  <button class="btn" id="next" title="Next page">&#9654;</button>
+  <button class="btn" id="newPage" hidden>+ new page</button>
+  <button class="btn" id="editBtn" hidden>edit</button>
+  <button class="btn" id="signIn">sign in</button>
+</div>
+<div class="topbar"><span id="status"></span></div>
+
+<div class="book">
+  <div class="page" id="page">
+    <div class="ribbon" aria-hidden="true"></div>
+    <p class="empty">Opening the diary&hellip;</p>
+  </div>
+</div>
+
+<div class="help">
+  <p>Anyone can read this diary. Only Dilara can write in it.</p>
+</div>
+
+<script type="module">
+import { firebaseConfig, FIREBASE_SDK } from "../../../assets/firebase-config.js";
+
+const BOOK = "diary/dilara-erbenzer/pages";
+// ?local opens a private scratch copy kept only in this browser (no sign-in, nothing published).
+const LOCAL = new URLSearchParams(location.search).has("local");
+const LOCAL_KEY = "dilara-diary-local";
+const PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+const statusEl = document.getElementById("status");
+const pageEl = document.getElementById("page");
+const $ = id => document.getElementById(id);
+
+let fb = null, user = null;
+let pages = [];          // [{id, created, date, title, blocks:[...]}], oldest first
+let index = 0;           // current page
+let editing = false;
+let saveTimer = null;
+
+const setStatus = t => { statusEl.textContent = t; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const today = () => new Date().toISOString().slice(0, 10);
+const prettyDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+// ---------- Firebase ----------
+if (!LOCAL) try {
+  const [appMod, dbMod, authMod] = await Promise.all([
+    import(FIREBASE_SDK + "/firebase-app.js"),
+    import(FIREBASE_SDK + "/firebase-database.js"),
+    import(FIREBASE_SDK + "/firebase-auth.js"),
+  ]);
+  const app = appMod.initializeApp(firebaseConfig);
+  fb = { ...dbMod, ...authMod, db: dbMod.getDatabase(app), auth: authMod.getAuth(app) };
+} catch (e) {
+  setStatus("couldn't reach the diary store");
+}
+
+async function load() {
+  if (LOCAL) {
+    try { pages = JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; } catch (e) { pages = []; }
+    index = Math.max(0, pages.length - 1);
+    setStatus("local scratch copy: only saved in this browser");
+    return render();
+  }
+  if (!fb) { pages = []; return render(); }
+  try {
+    const snap = await fb.get(fb.ref(fb.db, BOOK));
+    const val = snap.val() || {};
+    pages = Object.entries(val).map(([id, p]) => ({ id, ...p, blocks: Array.isArray(p.blocks) ? p.blocks : [] }))
+                               .sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.created || "").localeCompare(b.created || ""));
+    index = Math.max(0, pages.length - 1);
+    setStatus("");
+  } catch (e) {
+    setStatus("couldn't open the diary (" + (e.code || e.message) + ")");
+  }
+  render();
+}
+
+function scheduleSave() {
+  setStatus("writing…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 900);
+}
+
+async function saveNow() {
+  clearTimeout(saveTimer);
+  const p = pages[index];
+  if (LOCAL) { localStorage.setItem(LOCAL_KEY, JSON.stringify(pages)); setStatus("saved in this browser ✓"); return; }
+  if (!p || !fb) return;
+  const { id, ...data } = p;
+  data.updated = new Date().toISOString();
+  try {
+    await fb.set(fb.ref(fb.db, BOOK + "/" + id), data);
+    setStatus("saved ✓");
+  } catch (e) {
+    setStatus(e.code === "PERMISSION_DENIED"
+      ? "not saved: this account can't write here (your user id: " + (user && user.uid) + ")"
+      : "not saved: " + (e.code || e.message));
+  }
+}
+
+// ---------- rendering ----------
+function render() {
+  pageEl.querySelectorAll(":scope > :not(.ribbon)").forEach(n => n.remove());
+  pageEl.classList.toggle("editing", editing);
+  $("prev").disabled = index <= 0;
+  $("next").disabled = index >= pages.length - 1;
+  $("newPage").hidden = !user;
+  $("editBtn").hidden = !user || !pages.length;
+  $("editBtn").textContent = editing ? "done" : "edit";
+  $("signIn").textContent = user ? "sign out" : "sign in";
+
+  const p = pages[index];
+  if (!p) {
+    pageEl.append(el("p", "empty", user ? "No pages yet. Start one with “+ new page”." : "No pages yet."));
+    return;
+  }
+
+  if (editing) {
+    const d = el("input", "page-date");
+    d.type = "date";
+    d.value = p.date || today();
+    d.title = "change the date of this page";
+    d.addEventListener("change", () => { if (d.value) { p.date = d.value; scheduleSave(); } });
+    pageEl.append(d);
+  } else {
+    pageEl.append(el("div", "page-date", prettyDate(p.date || today())));
+  }
+  pageEl.append(el("div", "page-no", "~ " + (index + 1) + " ~"));
+
+  if (editing) {
+    const t = el("input", "title");
+    t.placeholder = "title (optional)";
+    t.value = p.title || "";
+    t.addEventListener("input", () => { p.title = t.value; scheduleSave(); });
+    pageEl.append(t);
+  } else if (p.title) {
+    pageEl.append(el("h1", "title", p.title));
+  }
+
+  p.blocks.forEach((b, i) => pageEl.append(renderBlock(p, b, i)));
+
+  if (editing) {
+    const row = el("div", "add-row");
+    [["✎ write", { type: "text", text: "" }],
+     ["✐ draw", { type: "drawing", src: "" }],
+     ["</> code", { type: "code", lang: "", code: "" }]].forEach(([label, block]) => {
+      const btn = el("button", null, label);
+      btn.type = "button";
+      btn.addEventListener("click", () => { p.blocks.push({ ...block }); render(); scheduleSave(); });
+      row.append(btn);
+    });
+    pageEl.append(row);
+  } else if (!p.blocks.length) {
+    pageEl.append(el("p", "empty", "(an empty page)"));
+  }
+}
+
+function renderBlock(p, b, i) {
+  const wrap = el("div", "block");
+  if (b.type === "text") wrap.append(editing ? textEditor(b) : el("div", "text", b.text || ""));
+  else if (b.type === "code") wrap.append(codeCard(b));
+  else if (b.type === "drawing") wrap.append(editing ? drawingEditor(b) : drawingView(b));
+  else return wrap;
+
+  if (editing) {
+    const tools = el("div", "tools");
+    [["↑", "move up", () => move(p, i, -1)], ["↓", "move down", () => move(p, i, 1)],
+     ["✕", "delete", () => { if (confirm("Remove this from the page?")) { p.blocks.splice(i, 1); render(); scheduleSave(); } }]]
+      .forEach(([label, title, fn]) => { const btn = el("button", null, label); btn.type = "button"; btn.title = title; btn.addEventListener("click", fn); tools.append(btn); });
+    wrap.append(tools);
+  }
+  return wrap;
+}
+
+function move(p, i, d) {
+  const j = i + d;
+  if (j < 0 || j >= p.blocks.length) return;
+  [p.blocks[i], p.blocks[j]] = [p.blocks[j], p.blocks[i]];
+  render(); scheduleSave();
+}
+
+function autosize(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+
+function textEditor(b) {
+  const ta = el("textarea", "text");
+  ta.value = b.text || "";
+  ta.placeholder = "dear diary…";
+  ta.addEventListener("input", () => { b.text = ta.value; autosize(ta); scheduleSave(); });
+  requestAnimationFrame(() => autosize(ta));
+  return ta;
+}
+
+function codeCard(b) {
+  const card = el("div", "code-card");
+  if (editing) {
+    const lang = el("input");
+    lang.placeholder = "language (python, js, …)";
+    lang.value = b.lang || "";
+    lang.addEventListener("input", () => { b.lang = lang.value; scheduleSave(); });
+    const ta = el("textarea");
+    ta.value = b.code || "";
+    ta.placeholder = "# paste or write code here";
+    ta.spellcheck = false;
+    ta.addEventListener("input", () => { b.code = ta.value; scheduleSave(); });
+    ta.addEventListener("keydown", e => {   // Tab inserts spaces instead of leaving the box
+      if (e.key !== "Tab") return;
+      e.preventDefault();
+      const s = ta.selectionStart;
+      ta.setRangeText("    ", s, ta.selectionEnd, "end");
+      b.code = ta.value; scheduleSave();
+    });
+    card.append(lang, ta);
+  } else {
+    if (b.lang) card.append(el("span", "lang", b.lang));
+    const pre = el("pre");
+    pre.append(el("code", null, b.code || ""));
+    card.append(pre);
+  }
+  return card;
+}
+
+function drawingView(b) {
+  const d = el("div", "drawing");
+  if (PNG.test(b.src || "")) { const img = el("img"); img.src = b.src; img.alt = "a drawing"; d.append(img); }
+  return d;
+}
+
+function drawingEditor(b) {
+  const d = el("div", "drawing");
+  const W = 1200, H = 600;
+  const c = el("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  if (PNG.test(b.src || "")) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, W, H); img.src = b.src; }
+
+  let color = "#2b2a33", size = 4, erasing = false, drawing = false, last = null;
+  const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  c.addEventListener("pointerdown", e => { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); stroke(e); });
+  c.addEventListener("pointermove", e => { if (drawing) stroke(e); });
+  const end = () => { if (!drawing) return; drawing = false; b.src = c.toDataURL("image/png"); scheduleSave(); };
+  c.addEventListener("pointerup", end);
+  c.addEventListener("pointercancel", end);
+  function stroke(e) {
+    const p = pos(e);
+    ctx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = (erasing ? size * 4 : size) * (e.pressure && e.pointerType === "pen" ? 0.5 + e.pressure : 1);
+    ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    last = p;
+  }
+
+  const pens = el("div", "pens");
+  const swatches = [];
+  ["#2b2a33", "#1f8a46", "#b3263b", "#2a5db0", "#7a4bb0"].forEach((col, k) => {
+    const s = el("button", "swatch" + (k === 0 ? " on" : ""));
+    s.type = "button"; s.style.background = col; s.title = "ink";
+    s.addEventListener("click", () => { color = col; erasing = false; swatches.forEach(x => x.classList.toggle("on", x === s)); er.classList.remove("on"); });
+    swatches.push(s); pens.append(s);
+  });
+  const sizes = [];
+  [["fine", 2], ["pen", 4], ["marker", 9]].forEach(([label, v]) => {
+    const btn = el("button", "small" + (v === 4 ? " on" : ""), label);
+    btn.type = "button";
+    btn.addEventListener("click", () => { size = v; sizes.forEach(x => x.classList.toggle("on", x === btn)); });
+    sizes.push(btn); pens.append(btn);
+  });
+  const er = el("button", "small", "eraser");
+  er.type = "button";
+  er.addEventListener("click", () => { erasing = !erasing; er.classList.toggle("on", erasing); });
+  const clr = el("button", "small", "clear");
+  clr.type = "button";
+  clr.addEventListener("click", () => { if (confirm("Wipe this drawing?")) { ctx.clearRect(0, 0, W, H); b.src = ""; scheduleSave(); } });
+  pens.append(er, clr);
+
+  d.append(c, pens);
+  return d;
+}
+
+// ---------- controls ----------
+$("prev").addEventListener("click", async () => { if (editing) await saveNow(); index--; render(); });
+$("next").addEventListener("click", async () => { if (editing) await saveNow(); index++; render(); });
+$("editBtn").addEventListener("click", async () => { if (editing) await saveNow(); editing = !editing; render(); });
+$("newPage").addEventListener("click", async () => {
+  if (!fb && !LOCAL) return;
+  if (editing) await saveNow();
+  const id = LOCAL ? "local-" + Date.now() : fb.push(fb.ref(fb.db, BOOK)).key;   // time-ordered key, made locally
+  pages.push({ id, created: new Date().toISOString(), date: today(), title: "", blocks: [{ type: "text", text: "" }] });
+  index = pages.length - 1;
+  editing = true;
+  render();
+  saveNow();
+});
+$("signIn").addEventListener("click", async () => {
+  if (!fb) return;
+  try {
+    if (user) { if (editing) await saveNow(); await fb.signOut(fb.auth); }
+    else await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider());
+  } catch (e) { setStatus("sign-in failed: " + (e.code || e.message)); }
+});
+window.addEventListener("beforeunload", e => { if (saveTimer && statusEl.textContent === "writing…") { e.preventDefault(); } });
+
+if (LOCAL) { user = { uid: "local" }; $("signIn").hidden = true; }
+else if (fb) {
+  fb.onAuthStateChanged(fb.auth, u => {
+    user = u;
+    if (!u) editing = false;
+    render();
+  });
+}
+await load();
+</script>
+</body>
+</html>

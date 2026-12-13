@@ -1,0 +1,93 @@
+[
+ {
+  "repo": "website",
+  "hash": "4e38e2e",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/4e38e2eb9b4c0b9c603991d47f2f345e4c008013",
+  "date": "2026-12-13T19:17:47+03:00",
+  "subject": "Connect task ticks to Firebase Realtime Database"
+ },
+ {
+  "repo": "project",
+  "hash": "6881702",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/68817027ca3c041d89273bf7ec468e3ace2e1d89",
+  "date": "2026-12-07T18:24:42+03:00",
+  "subject": "docs(generation): go/no-go checklist and findings template"
+ },
+ {
+  "repo": "project",
+  "hash": "54d7f05",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/54d7f05cec8de386d5fdd1d9285e2b0bce0c6ab7",
+  "date": "2026-12-07T18:24:14+03:00",
+  "subject": "feat(generation): multi-view consistency experiment"
+ },
+ {
+  "repo": "project",
+  "hash": "5c5b69d",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/5c5b69d2b04ea569e395f01bddfa6850aec878b1",
+  "date": "2026-12-07T18:23:12+03:00",
+  "subject": "feat(generation): prompt-guided inpainting with recorded settings"
+ },
+ {
+  "repo": "project",
+  "hash": "f6e24a4",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/f6e24a4f13b7f45810596836a58a59e2e9eda5cc",
+  "date": "2026-12-07T18:21:05+03:00",
+  "subject": "feat(generation): click-to-mask with SAM"
+ },
+ {
+  "repo": "project",
+  "hash": "a005ee5",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/a005ee55857b5a61cd6073b7f06e6b482a33d882",
+  "date": "2026-12-07T18:20:04+03:00",
+  "subject": "feat(generation): experiment plan and run records"
+ },
+ {
+  "repo": "project",
+  "hash": "8ac503c",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/8ac503c9ff666b186d0e320789153e1e6234de88",
+  "date": "2026-12-07T18:19:17+03:00",
+  "subject": "feat(generation): environment, pinned models and VRAM/time check"
+ },
+ {
+  "repo": "website",
+  "hash": "66514e6",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/66514e67e7499fd8fcd761ffb7392c88e9a33c80",
+  "date": "2026-12-04T10:14:14+03:00",
+  "subject": "Add meeting notes from 7 Oct to 2 Dec"
+ },
+ {
+  "repo": "website",
+  "hash": "2b3eeb3",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/2b3eeb3940cd20e871006ed98034c8d43d144605",
+  "date": "2026-12-04T10:03:24+03:00",
+  "subject": "Rebuild team site: project page, task list, meeting notes"
+ },
+ {
+  "repo": "website",
+  "hash": "e3e7192",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/e3e7192c3de60011595647aa48fdcb6e5a9859d9",
+  "date": "2026-10-31T18:53:16+03:00",
+  "subject": "Create todo.html"
+ },
+ {
+  "repo": "website",
+  "hash": "36daa6f",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/36daa6f6477aaacb5e51236504fcfebf8ad94eaf",
+  "date": "2026-10-31T18:40:19+03:00",
+  "subject": "Add workflow badges to README"
+ },
+ {
+  "repo": "website",
+  "hash": "01cffa2",
+  "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/01cffa2c534451d0f4e22f040a17c0e8be3aad9a",
+  "date": "2026-10-31T18:40:18+03:00",
+  "subject": "Initial commit"
+ },
+ {
+  "repo": "project",
+  "hash": "e5fd59f",
+  "url": "https://github.com/dilaraerbenzer/cs491-revivant/commit/e5fd59f7611d8e1a85558ffd531eb557bd5d0853",
+  "date": "2026-10-23T09:38:46+03:00",
+  "subject": "Initial commit"
+ }
+]

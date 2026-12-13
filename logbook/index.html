@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revivant logbooks</title>
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+<meta name="description" content="Personal logbooks of the Revivant team members.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo-mark.svg" alt="" width="20" height="20">Revivant</a>
+    <a class="link" href="../">Project</a>
+    <a class="link" href="../todo/">Tasks</a>
+    <a class="link" href="../meetings/">Meetings</a>
+    <a class="link" href="../logbook/" aria-current="page">Logbooks</a>
+    <a class="link" href="../deliverables/">Deliverables</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="page">
+      <h1>Logbooks</h1>
+      <p class="muted">Each team member keeps their own log: what they worked on, what went wrong, what comes next.</p>
+    </header>
+
+    <div class="table-scroll">
+      <table>
+        <tr><th>Member</th><th>Part</th><th>Folder</th></tr>
+        <tr><td><a href="furkan-kirat/">Furkan Kırat</a></td><td>WP1 · Reconstruction pipeline</td><td><code>worker/</code></td></tr>
+        <tr><td><a href="dilara-erbenzer/">Dilara Erbenzer</a></td><td>WP2 · Generation (research)</td><td><code>generation/</code></td></tr>
+        <tr><td><a href="muhammet-furkan-demir/">Muhammet Furkan Demir</a></td><td>WP3 · Backend and infrastructure</td><td><code>server/</code></td></tr>
+        <tr><td><a href="gokay-nuray/">Gökay Nuray</a></td><td>WP4 · 3D viewer</td><td><code>viewer/</code></td></tr>
+        <tr><td><a href="berke-halavurt/">Berke Halavurt</a></td><td>WP5 · Web app and demo lead</td><td><code>client/</code></td></tr>
+      </table>
+    </div>
+
+    <h2>How to add an entry</h2>
+    <ol>
+      <li>Open <code>logbook/&lt;your-name&gt;/log.md</code>.</li>
+      <li>Add a new <code>## YYYY-MM-DD - short title</code> heading at the top (newest first), with a few bullet points under it: what you did, problems, what's next.</li>
+      <li>Commit and push. The page renders the Markdown, so nothing else needs changing.</li>
+    </ol>
+    <p>You can restyle your own page (<code>logbook/&lt;your-name&gt;/index.html</code>) however you like. Keep the links back to the team site.</p>
+    <p class="muted small">This site is public, so don't put personal info from survey or interview participants here.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Revivant, team T2623</div>
+</footer>
+</body>
+</html>

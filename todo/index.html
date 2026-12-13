@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revivant tasks</title>
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
 <meta name="description" content="Revivant team task list for the fall demo, by person and week.">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
@@ -25,10 +26,12 @@
 <body>
 <nav class="top" aria-label="Site">
   <div class="wrap">
-    <a class="brand" href="../">Revivant</a>
+    <a class="brand" href="../"><img src="../assets/logo-mark.svg" alt="" width="20" height="20">Revivant</a>
     <a class="link" href="../">Project</a>
     <a class="link" href="./" aria-current="page">Tasks</a>
     <a class="link" href="../meetings/">Meetings</a>
+    <a class="link" href="../logbook/">Logbooks</a>
+    <a class="link" href="../deliverables/">Deliverables</a>
   </div>
 </nav>
 
@@ -36,15 +39,24 @@
   <div class="wrap">
     <header class="page">
       <h1>Tasks</h1>
-      <p class="muted">Task list for the fall demo (7 weeks), split by person. Based on <code>docs/04-work-breakdown.md</code> and <code>docs/05-timeline.md</code>.</p>
+      <p class="muted">Task list for the fall demo, split by person. Based on <code>docs/04-work-breakdown.md</code> and <code>docs/05-timeline.md</code>.</p>
     </header>
 
     <p id="summary"></p>
+
+    <h2>Deadlines</h2>
+    <ul>
+      <li><b>Fri 18 Dec, 10:00</b>: Analysis and Requirements Report due.</li>
+      <li><b>Sat 19 Dec</b>: demo implementation done, code freeze.</li>
+      <li><b>Mon 21 Dec</b>: demo.</li>
+    </ul>
+    <p>The day-by-day plan for this is under <a href="#final">Final stretch</a>. Anything from the weekly plan that isn't done by Sat 19 Dec is cut from the demo or shown as work in progress.</p>
 
     <div class="controls">
       <label>Week:
         <select id="week">
           <option value="0">All</option>
+          <option value="f">Final stretch (14-21 Dec)</option>
           <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
           <option value="5">5</option><option value="6">6</option><option value="7">7</option>
         </select>
@@ -92,8 +104,28 @@
 
   // Edit this list to change the tasks. Every task id must be unique and stay stable,
   // because ticks are stored by id. week: 1-7, or a range like [4, 5].
+  // Final stretch tasks use date ("Mon 14 Dec") instead of week.
   // issue: issue number in the cs491-revivant repo (optional).
   const GROUPS = [
+    {
+      id: "final", name: "Final stretch", role: "14-21 Dec: report on the 18th, demo on the 21st",
+      done: "Report submitted by Fri 18 Dec 10:00, the demo runs end to end from one machine and has been rehearsed twice.",
+      tasks: [
+        { id: "fin-cut", date: "Mon 14 Dec", text: "Go through every open task and decide: finish by Sat 19 Dec, or cut and present as next semester. Write the cut list down." },
+        { id: "fin-report-split", date: "Mon 14 Dec", text: "Split the Analysis and Requirements Report into sections, following the course template, and give each section an owner." },
+        { id: "fin-report-diagrams", date: "Tue 15 - Wed 16 Dec", text: "Report diagrams and mockups: use case, class / object model, dynamic models (sequence / activity), UI mockups. Each one by the person whose part it describes." },
+        { id: "fin-report-draft", date: "Wed 16 Dec", text: "Full report draft in one shared document, discussed at the Wednesday meeting." },
+        { id: "fin-e2e", date: "Wed 16 Dec", text: "End to end on the demo room at least once: login → project → upload → job → viewer." },
+        { id: "fin-report-review", date: "Thu 17 Dec", text: "Each section read by someone other than its author; fix references, figure numbers and formatting; export the PDF." },
+        { id: "fin-report-submit", date: "Fri 18 Dec, before 10:00", text: "Submit the report. Aim for Thursday night so there is time if the upload has problems." },
+        { id: "fin-freeze", date: "Sat 19 Dec", text: "Code freeze: everything merged to main, demo machine set up from a clean checkout." },
+        { id: "fin-precompute", date: "Sat 19 Dec", text: "Pre-compute the demo scene and record a full backup video of the flow." },
+        { id: "fin-slides", date: "Sat 19 Dec", text: "Slides draft following docs/06-demo-plan.md: problem, architecture, live flow, one segment per person, survey, team process, lessons, next semester." },
+        { id: "fin-evidence", date: "Sat 19 Dec", text: "Evidence package: screenshots, datasets, stage reports, git stats, challenge log, meeting notes, survey results." },
+        { id: "fin-rehearse", date: "Sun 20 Dec", text: "Two full timed rehearsals on the demo machine; decide who drives, who narrates and who answers which questions." },
+        { id: "fin-demo", date: "Mon 21 Dec", text: "Demo." }
+      ]
+    },
     {
       id: "all", name: "Everyone", role: "Shared setup and rituals",
       tasks: [
@@ -190,8 +222,8 @@
   ];
 
   const weeksOf = t => Array.isArray(t.week) ? t.week : [t.week];
-  const weekLabel = t => { const w = weeksOf(t); return w.length > 1 ? "weeks " + w[0] + "-" + w[w.length - 1] : "week " + w[0]; };
-  const inWeek = (t, w) => { const r = weeksOf(t); return w >= r[0] && w <= r[r.length - 1]; };
+  const weekLabel = t => { if (t.date) return t.date; const w = weeksOf(t); return w.length > 1 ? "weeks " + w[0] + "-" + w[w.length - 1] : "week " + w[0]; };
+  const inWeek = (t, w) => { if (w === "f") return !!t.date; if (t.date) return false; const r = weeksOf(t); return w >= r[0] && w <= r[r.length - 1]; };
 
   const KEY = "revivant-todo-ticks-v2";
   const SHARED = !Object.values(firebaseConfig).some(v => v.includes("PASTE"));
@@ -274,12 +306,12 @@
   });
 
   try { const s = JSON.parse(localStorage.getItem(KEY + "-view")) || {}; weekSel.value = String(s.week || 0); hideBox.checked = !!s.hideDone; } catch (e) {}
-  function saveView() { try { localStorage.setItem(KEY + "-view", JSON.stringify({ week: +weekSel.value, hideDone: hideBox.checked })); } catch (e) {} }
+  function saveView() { try { localStorage.setItem(KEY + "-view", JSON.stringify({ week: weekSel.value, hideDone: hideBox.checked })); } catch (e) {} }
   weekSel.addEventListener("change", () => { saveView(); applyFilters(); });
   hideBox.addEventListener("change", () => { saveView(); applyFilters(); });
 
   function applyFilters() {
-    const week = +weekSel.value;
+    const week = weekSel.value === "f" ? "f" : +weekSel.value;
     GROUPS.forEach(g => {
       let shown = 0;
       [...g._ul.children].forEach(li => {

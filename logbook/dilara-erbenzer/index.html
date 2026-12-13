@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dilara's Logbook — Revivant</title>
+<link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
+  <!-- Same theme as dilaraerbenzer.github.io (Macabre Cells) -->
+  <link rel="stylesheet" href="macabre.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <style>
+    #log .body ul { margin: 0 0 8px; padding-left: 18px; }
+    #log .body code { color: var(--accent); }
+    #log .body h3 { margin-top: 8px; }
+    .site-header .btn.back { margin-top: 4px; }
+    .avatar { padding: 0; }
+    .diary-btn { margin-top: 2px; }
+    .diary-btn:hover { text-decoration: none; }
+    .commits { list-style: none; margin: 0; padding: 0; }
+    .commits li { padding: 4px 0; border-bottom: 1px dotted var(--edge-dim); }
+    .commits li:last-child { border-bottom: 0; }
+    .commits .when { color: var(--text-dim); font-size: 10px; }
+    .commits .repo { color: var(--accent); font-size: 10px; }
+    .commits code { color: var(--accent); }
+    .muted-note { color: var(--text-dim); font-style: italic; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+    .site-header .btn.back:hover { text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="./">Dilara's Logbook</a>
+    <p class="tagline">Revivant &middot; WP2 Generation &middot; team T2623</p>
+    <a class="btn back" href="../">&laquo; Back to all logbooks</a>
+  </header>
+
+  <div class="profile">
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+
+      <div class="ms-box">
+        <div class="body">
+          <div class="avatar"><img src="avatar.jpg" alt="Dilara"></div>
+          <div class="identity">
+            <div class="name">Dilara</div>
+            <div class="status">&#9733; generating in the crypt &#9733;</div>
+          </div>
+          <ul class="vitals">
+            <li><span class="k">Part:</span> WP2 &middot; Generation (research)</li>
+            <li><span class="k">Folder:</span> <code>generation/</code></li>
+            <li><span class="k">Tools:</span> SAM, diffusion inpainting</li>
+            <li><span class="k">Reviews with:</span> Furkan K.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ms-box">
+        <div class="bar">Dilara's Diary</div>
+        <div class="body">
+          <p>Handwritten pages, doodles and code scraps from working on Revivant.</p>
+          <p><a class="btn diary-btn" href="diary/">&#128366; Open the diary</a></p>
+        </div>
+      </div>
+
+      <div class="ms-box">
+        <div class="bar">Deadlines</div>
+        <div class="body">
+          <ul class="vitals">
+            <li><span class="k">Fri 18 Dec, 10:00</span><br>Analysis &amp; Requirements Report</li>
+            <li><span class="k">Sat 19 Dec</span><br>Code freeze</li>
+            <li><span class="k">Mon 21 Dec</span><br>Demo</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <!-- Entries come from log.md: every "## " heading becomes its own box. -->
+    <div class="col-right">
+      <div id="log" data-style="boxes">
+        <div class="ms-box"><div class="body"><p>Summoning entries&hellip;</p></div></div>
+      </div>
+
+      <!-- Filled from commits.json (refresh it with update_commits.py) -->
+      <div class="ms-box">
+        <div class="bar">Dilara's Commits &middot; Project</div>
+        <div class="body">
+          <p class="muted-note">cs491-revivant, the Revivant code</p>
+          <ul class="commits" data-repo="project"><li>Loading&hellip;</li></ul>
+        </div>
+      </div>
+      <div class="ms-box">
+        <div class="bar">Dilara's Commits &middot; Website</div>
+        <div class="body">
+          <p class="muted-note">revivant-t2623.github.io, this team site</p>
+          <ul class="commits" data-repo="website"><li>Loading&hellip;</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="flourish">&#10013; &#9734; &#10013;</div>
+    <p>Dilara Erbenzer &middot; Revivant, team T2623 &middot; theme from <a href="https://dilaraerbenzer.github.io">Macabre Cells</a></p>
+  </footer>
+
+  <script src="macabre.js"></script>
+  <script src="../logbook.js"></script>
+  <script>
+    (async () => {
+      const lists = [...document.querySelectorAll(".commits[data-repo]")];
+      let commits = [];
+      try {
+        commits = await fetch("commits.json", { cache: "no-cache" }).then(r => r.json());
+      } catch (e) {
+        lists.forEach(ul => { ul.innerHTML = "<li>Could not load commits.json.</li>"; });
+        return;
+      }
+      lists.forEach(ul => {
+        ul.replaceChildren();
+        const mine = commits.filter(c => c.repo === ul.dataset.repo);
+        mine.forEach(c => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = c.url; a.textContent = c.subject;
+          const meta = document.createElement("div");
+          meta.innerHTML = '<span class="when"></span> &middot; <code></code>';
+          meta.querySelector(".when").textContent =
+            new Date(c.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+          meta.querySelector("code").textContent = c.hash;
+          li.append(a, meta);
+          ul.append(li);
+        });
+        if (!mine.length) ul.innerHTML = "<li>No commits yet.</li>";
+      });
+    })();
+  </script>
+</body>
+</html>
