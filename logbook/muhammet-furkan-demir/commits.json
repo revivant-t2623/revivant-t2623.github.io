@@ -1,0 +1,86 @@
+[
+  {
+    "repo": "project",
+    "hash": "e11dfdb",
+    "date": "2026-12-19T15:30:53+03:00",
+    "subject": "fix(server): preserve job progress while finalizing results",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/e11dfdb827684f97657769734f4846f019789de3"
+  },
+  {
+    "repo": "project",
+    "hash": "f5d8531",
+    "date": "2026-12-19T15:28:17+03:00",
+    "subject": "fix(server): keep launcher worker modes explicit",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/f5d8531fa6954732bdf650c4e3bf0a9aaea3154e"
+  },
+  {
+    "repo": "project",
+    "hash": "2339c18",
+    "date": "2026-12-19T15:26:15+03:00",
+    "subject": "fix(server): refresh scene URLs after a successful rebuild",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/2339c187dcbae4b72c3c13539fcc9a6fbbe3c652"
+  },
+  {
+    "repo": "project",
+    "hash": "a8bb908",
+    "date": "2026-12-19T15:24:00+03:00",
+    "subject": "fix(server): enforce project name length before trimming",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/a8bb9086d6a230d1d75268ced6bf94ac88ccf956"
+  },
+  {
+    "repo": "project",
+    "hash": "ac3762d",
+    "date": "2026-12-04T17:04:36+03:00",
+    "subject": "feat(server): document and verify the one-machine setup",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/ac3762d3d9aea89c4abaf09b6154f64f8ccb827a"
+  },
+  {
+    "repo": "project",
+    "hash": "2f44998",
+    "date": "2026-12-04T16:56:14+03:00",
+    "subject": "feat(server): persist notes, private photos, and saved viewpoints",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/2f44998b20083c669ef4bdf6031a0cd962577781"
+  },
+  {
+    "repo": "project",
+    "hash": "ab7850c",
+    "date": "2026-12-04T16:53:01+03:00",
+    "subject": "feat(server): emit privacy-safe request and job logs",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/ab7850c0816f7a15543e510b63544f22ba687396"
+  },
+  {
+    "repo": "project",
+    "hash": "acf2e04",
+    "date": "2026-12-04T16:48:43+03:00",
+    "subject": "feat(server): run and recover single-GPU reconstruction jobs",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/acf2e0431df9ce5465a491bc1d7adfa94e1763ea"
+  },
+  {
+    "repo": "project",
+    "hash": "e3ce572",
+    "date": "2026-12-04T16:42:32+03:00",
+    "subject": "feat(server): add project CRUD and preserve uploaded originals",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/e3ce572e2d72a7f353646a7613de64fd120f03e5"
+  },
+  {
+    "repo": "project",
+    "hash": "72dda29",
+    "date": "2026-12-04T16:36:20+03:00",
+    "subject": "feat(server): implement the fake worker and synthetic scene",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/72dda297e36170680dd6a8552f206502303542e0"
+  },
+  {
+    "repo": "project",
+    "hash": "28f3642",
+    "date": "2026-12-04T16:32:26+03:00",
+    "subject": "feat(server): add bearer auth and project ownership checks",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/28f364258c075422417a119b13c427b5b28db2d2"
+  },
+  {
+    "repo": "project",
+    "hash": "2aa1b35",
+    "date": "2026-12-04T16:29:39+03:00",
+    "subject": "feat(server): bootstrap the API and SQLite storage",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/2aa1b35259c2684c5139f541ec135b0c2e500fda"
+  }
+]
