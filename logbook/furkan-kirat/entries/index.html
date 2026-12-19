@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b12">
+  <title>Log entries | Furkan Kırat</title>
+  <link rel="icon" href="../../../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../aqua.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+<canvas class="ocean-canvas" id="ocean-canvas" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Furkan Kırat<span class="brand-separator"> / </span>Logbook</span>
+    </a>
+    <nav aria-label="Logbook">
+      <a href="../">Overview</a>
+      <a href="./" aria-current="page">Entries</a>
+      <a href="../commits/">Activity</a>
+    </nav>
+    <a class="return" href="../../">← All logbooks</a>
+  </div>
+</header>
+
+<main class="shell archive">
+  <header class="archive-heading">
+    <p class="eyebrow"><span class="droplet-dot" aria-hidden="true"></span>WP1 · PERSONAL LOGBOOK</p>
+    <h1>Log entries<span>.</span></h1>
+    <p>Reconstruction pipeline progress, technical challenges, design decisions, and team meetings — newest first.</p>
+  </header>
+
+  <div class="entry-layout">
+    <aside class="panel entry-index">
+      <h2>Timeline</h2>
+      <input class="filter-input" id="entry-filter" type="search" placeholder="Filter entries (e.g. COLMAP, ADR)…" aria-label="Filter log entries">
+      <ol id="entry-index" class="compact-list"></ol>
+    </aside>
+    <div id="log" data-style="boxes" data-src="../log.md">
+      <p class="muted">Loading entries…</p>
+    </div>
+  </div>
+</main>
+
+<div class="shell">
+  <svg class="wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 24 Q 150 4, 300 22 T 600 20 T 900 22 T 1200 18" fill="none" stroke="rgba(77, 226, 228, 0.38)" stroke-width="1.5"/>
+    <path d="M0 30 Q 150 14, 300 28 T 600 26 T 900 28 T 1200 24" fill="none" stroke="rgba(36, 164, 214, 0.25)" stroke-width="1"/>
+  </svg>
+</div>
+<footer class="shell site-footer">
+  <span>Furkan Kırat · Revivant T2623</span>
+  <span>CS491 / Fall 2026</span>
+</footer>
+
+<script src="../water.js"></script>
+<script src="../aqua.js"></script>
+<script src="../../logbook.js"></script>
+</body>
+</html>

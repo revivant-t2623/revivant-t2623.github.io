@@ -1,0 +1,233 @@
+[
+  {
+    "repo": "website",
+    "hash": "bb99324",
+    "date": "2026-12-19T16:30:22+03:00",
+    "subject": "Document Furkan's project logbook",
+    "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/bb993241b26cb0ef9be3ee830f9d2c93518d7d5f"
+  },
+  {
+    "repo": "project",
+    "hash": "967335a",
+    "date": "2026-12-19",
+    "subject": "Update RUN.md copy-paste commands for all run modes",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/967335a"
+  },
+  {
+    "repo": "project",
+    "hash": "b494de7",
+    "date": "2026-12-19",
+    "subject": "Add RUN.md guide (Docker GPU, fake worker, mock, native)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/b494de7"
+  },
+  {
+    "repo": "project",
+    "hash": "0b30375",
+    "date": "2026-12-09",
+    "subject": "Update demo runbook with P1.6/P2.1 results and runnable commands",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/0b30375"
+  },
+  {
+    "repo": "project",
+    "hash": "f8eb96f",
+    "date": "2026-12-09",
+    "subject": "Add demo runbook for the reconstruction pipeline",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/f8eb96f"
+  },
+  {
+    "repo": "project",
+    "hash": "c192971",
+    "date": "2026-12-09",
+    "subject": "Compute coverage by default for the viewer",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/c192971"
+  },
+  {
+    "repo": "project",
+    "hash": "8b18557",
+    "date": "2026-12-09",
+    "subject": "Estimate viewer up direction from camera right axes (ADR-018)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/8b18557"
+  },
+  {
+    "repo": "project",
+    "hash": "2102848",
+    "date": "2026-12-09",
+    "subject": "Align export and coverage to one documented viewer frame",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/2102848"
+  },
+  {
+    "repo": "project",
+    "hash": "a15f0fe",
+    "date": "2026-12-07",
+    "subject": "Merge client stack into main",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/a15f0fe"
+  },
+  {
+    "repo": "project",
+    "hash": "300933f",
+    "date": "2026-12-07",
+    "subject": "Merge generation stack into main",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/300933f"
+  },
+  {
+    "repo": "project",
+    "hash": "b1427af",
+    "date": "2026-12-07",
+    "subject": "Merge viewer stack into main",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/b1427af"
+  },
+  {
+    "repo": "project",
+    "hash": "fc28618",
+    "date": "2026-12-07",
+    "subject": "Merge server stack into main",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/fc28618"
+  },
+  {
+    "repo": "project",
+    "hash": "4a3ed72",
+    "date": "2026-12-07",
+    "subject": "Merge WP1 worker stack (PRs #1–#11) into main",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/4a3ed72"
+  },
+  {
+    "repo": "project",
+    "hash": "418f7d1",
+    "date": "2026-12-02",
+    "subject": "Add coverage stage counting camera frustums per gaussian (P2.6)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/418f7d1"
+  },
+  {
+    "repo": "project",
+    "hash": "e7ac7bd",
+    "date": "2026-12-02",
+    "subject": "Add demo evidence figures and training curve (P2.5)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/e7ac7bd"
+  },
+  {
+    "repo": "project",
+    "hash": "45828bc",
+    "date": "2026-12-02",
+    "subject": "Tune training steps vs gaussian cap for 8 GB GPU (P1.7)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/45828bc"
+  },
+  {
+    "repo": "project",
+    "hash": "13da9e2",
+    "date": "2026-12-02",
+    "subject": "Document precomputed demo scene and settings (P2.4)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/13da9e2"
+  },
+  {
+    "repo": "project",
+    "hash": "a7ae3f6",
+    "date": "2026-12-02",
+    "subject": "Add --settings override for manual pipeline runs",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/a7ae3f6"
+  },
+  {
+    "repo": "project",
+    "hash": "f815f45",
+    "date": "2026-12-01",
+    "subject": "Remove COLMAP database.db after successful job",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/f815f45"
+  },
+  {
+    "repo": "project",
+    "hash": "282c3cd",
+    "date": "2026-12-01",
+    "subject": "Verify error codes on broken inputs and fix failure cases (P2.2)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/282c3cd"
+  },
+  {
+    "repo": "project",
+    "hash": "b1d27bf",
+    "date": "2026-12-01",
+    "subject": "Fill in capture notes and internal-only consent note",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/b1d27bf"
+  },
+  {
+    "repo": "project",
+    "hash": "88b6e19",
+    "date": "2026-12-01",
+    "subject": "Document open dependencies on capture constraints",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/88b6e19"
+  },
+  {
+    "repo": "project",
+    "hash": "10af971",
+    "date": "2026-12-01",
+    "subject": "Document capture constraints (same room, one session, one phone)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/10af971"
+  },
+  {
+    "repo": "project",
+    "hash": "09483a3",
+    "date": "2026-12-01",
+    "subject": "Verify preprocess, COLMAP and gsplat on room_full capture (P0.1, P0.4)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/09483a3"
+  },
+  {
+    "repo": "project",
+    "hash": "cd10e55",
+    "date": "2026-12-01",
+    "subject": "Add GPU environment verification script (P0.3)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/cd10e55"
+  },
+  {
+    "repo": "project",
+    "hash": "60bae0b",
+    "date": "2026-12-01",
+    "subject": "Add GPU Dockerfile building gsplat without 3DGUT/2DGS (P0.3)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/60bae0b"
+  },
+  {
+    "repo": "project",
+    "hash": "35e3f19",
+    "date": "2026-12-01",
+    "subject": "Add export stage converting PLY to 32-byte .splat (P1.5)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/35e3f19"
+  },
+  {
+    "repo": "project",
+    "hash": "9dd719b",
+    "date": "2026-12-01",
+    "subject": "Add train stage wrapping gsplat example trainer (P1.4)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/9dd719b"
+  },
+  {
+    "repo": "project",
+    "hash": "c383e84",
+    "date": "2026-12-01",
+    "subject": "Add COLMAP reconstruction stage (P1.3)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/c383e84"
+  },
+  {
+    "repo": "project",
+    "hash": "5b16f1b",
+    "date": "2026-11-30",
+    "subject": "Assign owners in work breakdown",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/5b16f1b"
+  },
+  {
+    "repo": "project",
+    "hash": "6d25db6",
+    "date": "2026-11-30",
+    "subject": "Add preprocess stage for frame extraction and filtering (P1.2)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/6d25db6"
+  },
+  {
+    "repo": "project",
+    "hash": "d39d201",
+    "date": "2026-11-30",
+    "subject": "Add job runner skeleton with status.json and resume support (P1.1)",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/d39d201"
+  },
+  {
+    "repo": "project",
+    "hash": "d0ffb3d",
+    "date": "2026-11-28",
+    "subject": "Add project docs and shared contracts to repo",
+    "url": "https://github.com/revivant-t2623/cs491-revivant/commit/d0ffb3d"
+  }
+]

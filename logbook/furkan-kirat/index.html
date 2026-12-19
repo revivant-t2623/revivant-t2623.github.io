@@ -1,34 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Furkan Kırat - Revivant logbook</title>
-<link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<style>
-  #log h2 { font-size: 18px; }
-  p.back { margin: 20px 0 0; }
-  #log pre { background: var(--soft); padding: 8px; overflow-x: auto; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b12">
+  <title>Logbook | Furkan Kırat</title>
+  <link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aqua.css">
 </head>
 <body>
-<main>
-  <div class="wrap">
-    <p class="back"><a href="../">&laquo; Back to all logbooks</a></p>
-    <header class="page">
-      <h1>Furkan Kırat</h1>
-      <p class="muted">Lead developer · WP1 · Reconstruction pipeline · <code>worker/</code></p>
-    </header>
-    <div id="log"><p class="muted">Loading...</p></div>
+<canvas class="ocean-canvas" id="ocean-canvas" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Furkan Kırat<span class="brand-separator"> / </span>Logbook</span>
+    </a>
+    <nav aria-label="Logbook">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="./entries/">Entries</a>
+      <a href="./commits/">Activity</a>
+    </nav>
+    <a class="return" href="../">← All logbooks</a>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-content">
+      <p class="eyebrow"><span class="droplet-dot" aria-hidden="true"></span>REVIVANT · TEAM T2623 · WP1</p>
+      <h1 id="name">Furkan<br>Kırat<span>.</span></h1>
+      <p class="role">Lead developer <span>·</span> WP1 lead <span>·</span> Reconstruction pipeline</p>
+      <p class="hero-description">I turn raw room photos and video streams into navigable 3D Gaussian Splatting scenes — filtering frames, estimating camera poses, training on the GPU, exporting <code>.splat</code> assets, and mapping coverage.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="entries/">Explore log entries <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/revivant-t2623/cs491-revivant/tree/main/worker">View worker code <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <button class="water-basin" id="water-basin" type="button" aria-label="Interactive water surface lens, click to create ripples">
+      <canvas id="water-canvas" aria-hidden="true"></canvas>
+      <span class="basin-hint" aria-hidden="true">Tap surface to ripple</span>
+    </button>
+  </section>
+
+  <div class="metrics" aria-label="Logbook statistics">
+    <div><strong data-entry-count>—</strong><span>Log entries</span></div>
+    <div><strong data-count="project">—</strong><span>Project commits</span></div>
+    <div><strong>11</strong><span>WP1 PRs merged</span></div>
+    <div><strong>05</strong><span>Pipeline stages</span></div>
+  </div>
+
+  <section class="panel pipeline-panel" aria-labelledby="pipeline-title">
+    <div class="panel-head">
+      <h2 id="pipeline-title">WP1 reconstruction current</h2>
+      <a href="commits/#pull-requests">PRs #1–#11 <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="pipeline-flow">
+      <li class="stage">
+        <span class="stage-num">STAGE 01</span>
+        <strong>Preprocess</strong>
+        <span>Extract frames and filter blurry or duplicate shots.</span>
+      </li>
+      <li class="stage">
+        <span class="stage-num">STAGE 02</span>
+        <strong>COLMAP</strong>
+        <span>Estimate camera poses and sparse 3D geometry.</span>
+      </li>
+      <li class="stage">
+        <span class="stage-num">STAGE 03</span>
+        <strong>gsplat Train</strong>
+        <span>Fit Gaussians tuned for an 8 GB NVIDIA GPU.</span>
+      </li>
+      <li class="stage">
+        <span class="stage-num">STAGE 04</span>
+        <strong>.splat Export</strong>
+        <span>Convert PLY into aligned 32-byte viewer splats.</span>
+      </li>
+      <li class="stage">
+        <span class="stage-num">STAGE 05</span>
+        <strong>Coverage</strong>
+        <span>Count camera frustums seeing each gaussian.</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="dashboard">
+    <section class="panel latest">
+      <div class="panel-head">
+        <h2>Recent log entries</h2>
+        <a href="entries/">All entries <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="timeline" id="summaries"><li class="muted">Loading entries…</li></ol>
+    </section>
+
+    <aside class="side">
+      <section class="panel profile-panel">
+        <div class="panel-head"><h2>My profile</h2></div>
+        <div class="identity">
+          <div class="monogram" aria-hidden="true">FK</div>
+          <div>
+            <a href="https://github.com/FurkanKirat">FurkanKirat</a>
+            <p>Lead developer · WP1 reconstruction</p>
+          </div>
+        </div>
+        <dl class="profile-details">
+          <div><dt>Component</dt><dd><a href="https://github.com/revivant-t2623/cs491-revivant/tree/main/worker"><code>worker/</code></a></dd></div>
+          <div><dt>Stack</dt><dd>Python · CUDA · PyTorch · COLMAP · gsplat · ffmpeg · Docker</dd></div>
+          <div><dt>Scope</dt><dd>Frame filtering, COLMAP, gsplat training, .splat export, coverage, error handling</dd></div>
+          <div><dt>Report</dt><dd>3.1 Overview · 3.5.5 UI Mockups · 4.1.1 Constraints · 4.6.4 Individual learning</dd></div>
+          <div><dt>Review pair</dt><dd>Dilara Erbenzer (WP2)</dd></div>
+          <div><dt>Demo role</dt><dd>Demo machine operator &amp; <code>RUN.md</code> guide</dd></div>
+        </dl>
+      </section>
+    </aside>
+
+    <section class="panel changes">
+      <div class="panel-head">
+        <h2>Recent commits</h2>
+        <a href="commits/">All activity <span aria-hidden="true">↗</span></a>
+      </div>
+      <h3 class="category">Project / cs491-revivant</h3>
+      <ul class="commit-list" data-repo="project" data-limit="3"><li class="muted">Loading…</li></ul>
+      <h3 class="category">Website / revivant-t2623.github.io</h3>
+      <ul class="commit-list" data-repo="website" data-limit="3"><li class="muted">Loading…</li></ul>
+      <a class="text-link" href="commits/#pull-requests">Browse pull requests ↗</a>
+    </section>
+
+    <section class="panel deadlines">
+      <div class="panel-head">
+        <h2>Team milestones</h2>
+        <a href="../../">Project ↗</a>
+      </div>
+      <ul class="schedule">
+        <li><time datetime="2026-12-15">15 DEC</time><span>Third instructor meeting · completed</span></li>
+        <li><time datetime="2026-12-16">16 DEC</time><span>Weekly meeting and report draft · completed</span></li>
+        <li><time datetime="2026-12-18">18 DEC</time><span>Report submitted 01:35 · Survey in progress</span></li>
+        <li><time datetime="2026-12-19">19 DEC</time><span>Demo slides due 23:59 · code freeze</span></li>
+        <li><time datetime="2026-12-20">20 DEC</time><span>Rehearsals and backup recording</span></li>
+        <li><time datetime="2026-12-21">21 DEC</time><span>Fall demo · 15:40–16:00, including questions</span></li>
+      </ul>
+    </section>
   </div>
 </main>
 
-<footer class="site">
-  <div class="wrap">Edit <code>logbook/furkan-kirat/log.md</code> to add entries.</div>
+<div class="shell">
+  <svg class="wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 24 Q 150 4, 300 22 T 600 20 T 900 22 T 1200 18" fill="none" stroke="rgba(77, 226, 228, 0.38)" stroke-width="1.5"/>
+    <path d="M0 30 Q 150 14, 300 28 T 600 26 T 900 28 T 1200 24" fill="none" stroke="rgba(36, 164, 214, 0.25)" stroke-width="1"/>
+  </svg>
+</div>
+<footer class="shell site-footer">
+  <span>Furkan Kırat · Revivant T2623</span>
+  <span>CS491 / Fall 2026</span>
 </footer>
-<script src="../logbook.js"></script>
+
+<script src="water.js"></script>
+<script src="aqua.js"></script>
 </body>
 </html>
