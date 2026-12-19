@@ -2,6 +2,52 @@
 
 Newest entries first. Issue numbers refer to the cs491-revivant repo. Commit hashes are from cs491-revivant (project) or revivant-t2623.github.io (website).
 
+## 2026-12-19 - Demo slides, speaker split, UI redo
+- The demo is **Mon 21 Dec, 15:40-16:00**. Each team gets 20 minutes: about 5 for the presentation, 5-10 for the demo and 1-3 for questions. The slides are due tonight (23:59).
+- Built the demo deck (16 slides) around the course rubric: elevator speech and innovation wheel, the problem, architecture, work packages and plan, status board, risk health card, demo setup, end-to-end flow, pipeline, the generation experiment, how we work, the team, things that broke, and what works now and what comes in spring.
+- Split the slides between the five of us and sent the order to the group. The demo itself runs in the middle of the talk.
+- Survey: the short demo questionnaire (age group, emotional tie to a lost place, sense of realism and presence, comfort of the controls, telling generated from real, would they use it, most impressive moment, what is missing, overall score) is out and I did one interview myself. With only 4-5 minutes per speaker, interview clips stay out of the demo, and the deck has no survey slide. The results get written up from the real responses once we have them all.
+- Wrote an 8-page speech script for the deck, to edit together.
+- Asked Furkan K. to rebuild the web app UI from his wireframes (he sent about 40 screens) and told him to also add the planned features that were still missing, like adding people to a project. Swapping in a different library for macOS was left until after the demo because it is too risky now.
+- Generation is **not** in the app yet. It runs standalone (SAM + Stable Diffusion inpainting), so the demo shows it as a separate experiment. I'm running that experiment today.
+- Agreed to record a backup screen video of the whole flow on Google Meet on Sunday evening.
+- Reminded Furkan K. and Muhammet Furkan to add their logbook entries. They are not needed before the demo but count for the individual grade at the end of the term.
+- Left the old merged branches alone for now. Cleaning them up comes after the demo.
+
+## 2026-12-18 - Report submitted
+- Submitted the Analysis and Requirements Report at about 01:35, well before the 10:00 deadline. It is on the deliverables page (IDs and emails blacked out).
+- Our supervisor, Uğur Hoca, said he wished we had shown him the report before submitting. Next time he gets it first.
+- Reminded everyone to do their survey interviews today.
+
+## 2026-12-17 - Report: last stretch
+- Checked every section after midnight. Furkan K. sent the list of what was still open: cover page, empty template sections, mixed table numbering, the "Dynamic Models" heading, the glossary, a section numbering jump from 4.1 to 4.3, and survey placeholders.
+- Reminded everyone to write their paragraph in 4.6.4 (what each person had to learn). Gökay's was still missing, so I asked him for it that night.
+- Sent the short demo survey (realism, sense of presence, controls, real versus generated, would you use it for your own lost place) and asked everyone to interview a few people and record a short clip.
+- Finished the last parts and uploaded the report overnight.
+
+## 2026-12-16 - Report writing day, demo setup problems
+- Weekly meeting at 19:30. The main problem: starting the whole stack with the setup script failed for some of us, and the worker's GPU image is about 30 GB.
+- Decision: Furkan K. rolls back the last three commits and runs the pipeline by hand. The demo runs on a machine with an NVIDIA GPU (Furkan K.'s, Gökay's or Muhammet Furkan's), and we fix the one-command setup in the break after exams.
+- Wrote down the production vision for spring: one hosted server with a GPU runs the API and the worker, so users only open a URL and nobody downloads 30 GB.
+- Wrote my list for the demo web app: add the logo and more content, redo the notes interface, collaboration, "forgot password", usernames and username login, and make the "barely covered" areas readable. Also an export option, and a simple placeholder for generation.
+- Shared another group's old report (T2325) as an example, then asked everyone to write into the shared report document that night.
+- Wrote my own sections: risks and alternatives, project plan (goals, work packages, Gantt) and teamwork.
+- Furkan K. made the 11 UI mockups for the appendix and Muhammet Furkan wrote the scenarios so Gökay could do the use-case model.
+
+## 2026-12-15 - Third instructor meeting and report split
+- Instructor meeting at 22:00. What we took from it:
+  - The Analysis and Requirements Report is the first step of the design phase. Dynamic models are not needed.
+  - Use more graphs and visuals in the presentation.
+  - Keep to the 20 minutes for the demo, including questions. It can be mock-ups, Postman or a recording for the parts that are not connected yet.
+  - The demo is worth about a third of the grade.
+  - The instructor liked that all our meeting notes are on the public site and said we should mention it.
+- Gökay recorded the meeting and Furkan K. transcribed it.
+- Held a short team meeting right after and split the report between five people, as copy-over parts from the specification or new writing. Review pairs stay: Furkan K. with me, Muhammet Furkan with Berke, Gökay with Berke. My parts: risks, project plan, teamwork.
+- Reminded everyone: report draft by Wednesday 23:59, weekly meeting on Wednesday.
+
+## 2026-12-14 - Quiet day
+- Spent it on course registration for next term. Nothing for the project.
+
 ## 2026-12-13 - Team website, demo date, survey plan
 - Rebuilt a lot of the team site:
   - task ticks shared through Firebase (`4e38e2e`)

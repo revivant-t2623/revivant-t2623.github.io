@@ -46,13 +46,14 @@
 
     <h2>Deadlines</h2>
     <ul>
-      <li><b>Tue 15 Dec, 22:00</b>: meeting with the instructor about the analysis report (online).</li>
-      <li><b>Wed 16 Dec, 19:30</b>: weekly meeting (online).</li>
-      <li><b>Wed 16 Dec, 23:59</b>: analysis report first draft.</li>
-      <li><b>Fri 18 Dec, 10:00</b>: Analysis and Requirements Report due.</li>
-      <li><b>Fri 18 Dec, night</b>: survey done, results summarised for the demo.</li>
-      <li><b>Sat 19 Dec</b>: demo implementation done, code freeze.</li>
-      <li><b>Mon 21 Dec, 15:40-16:00</b>: demo.</li>
+      <li><s>Tue 15 Dec, 22:00: third instructor meeting (online).</s> Done.</li>
+      <li><s>Wed 16 Dec, 19:30: weekly meeting (online).</s> Done.</li>
+      <li><s>Wed 16 Dec, 23:59: analysis report first draft.</s> Done.</li>
+      <li><s>Fri 18 Dec, 10:00: Analysis and Requirements Report due.</s> Submitted 18 Dec, 01:35.</li>
+      <li><b>Fri 18 Dec</b>: survey interviews, results still to be written up.</li>
+      <li><b>Sat 19 Dec, 23:59</b>: demo presentation slides due. Demo implementation done, code freeze.</li>
+      <li><b>Sun 20 Dec</b>: backup screen recording of the full flow, rehearsals.</li>
+      <li><b>Mon 21 Dec, 15:40-16:00</b>: demo. 20 minutes in total, about 5 for the presentation, 5-10 for the demo, 1-3 for questions. No overruns.</li>
     </ul>
     <p>The day-by-day plan for this is under <a href="#final">Final stretch</a>. Anything from the weekly plan that isn't done by Sat 19 Dec is cut from the demo or shown as work in progress.</p>
 
@@ -102,7 +103,7 @@
   // issue: issue number in the cs491-revivant repo (optional).
   const GROUPS = [
     {
-      id: "final", name: "Final stretch", role: "14-21 Dec: report on the 18th, demo on the 21st at 15:40",
+      id: "final", name: "Final stretch", role: "14-21 Dec: report on the 18th, slides on the 19th, demo on the 21st at 15:40",
       done: "Report submitted by Fri 18 Dec 10:00, the demo runs end to end from one machine and has been rehearsed twice.",
       tasks: [
         { id: "fin-cut", date: "Mon 14 Dec", text: "Go through every open task and decide: finish by Sat 19 Dec, or cut and present as next semester. Write the cut list down." },
@@ -119,6 +120,12 @@
         { id: "fin-slides", date: "Sat 19 Dec", text: "Slides draft following docs/06-demo-plan.md: problem, architecture, live flow, one segment per person, survey, team process, lessons, next semester." },
         { id: "fin-evidence", date: "Sat 19 Dec", text: "Evidence package: screenshots, datasets, stage reports, git stats, challenge log, meeting notes, survey results." },
         { id: "fin-rehearse", date: "Sun 20 Dec", text: "Two full timed rehearsals on the demo machine; decide who drives, who narrates and who answers which questions." },
+        { id: "fin-ui", date: "Sat 19 Dec", text: "Web app UI rebuilt from Furkan K.'s wireframes, plus the missing features (logo, collaboration / add people, forgot password, usernames, export, readable coverage view)." },
+        { id: "fin-gen", date: "Sat 19 Dec", text: "Run the standalone generation experiment for the demo (SAM + inpainting) and write down the go/no-go result." },
+        { id: "fin-speakers", date: "Sat 19 Dec", text: "Slide order and speakers agreed; speech script edited together." },
+        { id: "fin-backup", date: "Sun 20 Dec evening", text: "Record the backup screen video of the full flow (Google Meet screen share) while talking through it." },
+        { id: "fin-logbooks", date: "Before the end of term", text: "Everyone adds their logbook entries (Furkan K., Muhammet Furkan, Gökay, Berke). They count for the individual grade." },
+        { id: "fin-survey-write", date: "After the demo", text: "Write up the survey results from the real responses and add them to the report appendix and the evidence package." },
         { id: "fin-demo", date: "Mon 21 Dec, 15:40-16:00", text: "Demo (20 minutes). Be set up on the demo machine well before 15:40." }
       ]
     },
