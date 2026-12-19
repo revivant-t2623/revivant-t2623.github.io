@@ -1,5 +1,19 @@
 [
   {
+    "repo": "website",
+    "hash": "082d455",
+    "date": "2026-12-19T17:05:41+03:00",
+    "subject": "Merge upstream website changes",
+    "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/082d4551ee68104c4240467c1cb96d0add836e47"
+  },
+  {
+    "repo": "website",
+    "hash": "1e7cb0e",
+    "date": "2026-12-19T17:01:25+03:00",
+    "subject": "Add WP3 logbook.",
+    "url": "https://github.com/revivant-t2623/revivant-t2623.github.io/commit/1e7cb0ea9afc30a18ec3ea7e06a6b7c17c5c8f94"
+  },
+  {
     "repo": "project",
     "hash": "e11dfdb",
     "date": "2026-12-19T15:30:53+03:00",

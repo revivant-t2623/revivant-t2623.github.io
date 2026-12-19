@@ -1,24 +1,40 @@
 # Logbook - Muhammet Furkan Demir
 
-Senior developer, WP3 (backend and infrastructure). Entries are based on my Git history, the team website and its meeting minutes. Project links require access to the team's GitHub repository.
+Senior developer and WP3 lead (backend and infrastructure). Entries are based on my Git history, the team website and its meeting minutes. Project links require access to the team's GitHub repository.
 
 ## 2026-12-19 - Backend integration fixes and code freeze
-- Fixed four integration issues as the demo reached code freeze. All four fixes are in main.
+- Fixed four integration issues during preparation for the demo code freeze. All four fixes are in main.
 - Enforced the project-name length limit before trimming whitespace, including the precomputed-scene import path. Added regression tests for both paths. ([a8bb908](https://github.com/revivant-t2623/cs491-revivant/commit/a8bb908))
 - Fixed stale scene and coverage URLs after a successful reconstruction. URLs now identify the last published job, and the API rejects superseded URLs so the viewer can reload a changed scene. Failed rebuilds preserve the previous result. ([2339c18](https://github.com/revivant-t2623/cs491-revivant/commit/2339c18))
 - Made the launcher, Compose configuration and documentation explicit about GPU versus fake-worker operation. The fake worker is an opt-in for the launcher, and the modes have regression tests. ([f5d8531](https://github.com/revivant-t2623/cs491-revivant/commit/f5d8531))
 - Preserved job progress and terminal worker status during finalization, while the runner holds the publish lease and commits results. Added polling, retry and publication tests. ([e11dfdb](https://github.com/revivant-t2623/cs491-revivant/commit/e11dfdb))
 - Recorded the scene-refresh and temporary zero-progress issue in the [challenge log](https://github.com/revivant-t2623/cs491-revivant/blob/main/docs/08-challenge-log.md). A native smoke check with a synthetic input exposed the progress reset during a preprocessing failure.
-- The team also merged the feedback round ([PR #53](https://github.com/revivant-t2623/cs491-revivant/pull/53)), which added account recovery, sharing roles, note replies and project covers to the backend alongside client and viewer updates. Those changes were authored by Furkan Kırat. My work that day was the four fixes above.
+- The team also merged the feedback round ([PR #53](https://github.com/revivant-t2623/cs491-revivant/pull/53)), which added account recovery, sharing roles, note replies and project covers to the backend alongside client and viewer updates. Those changes were authored by Furkan Kırat. My backend work that day focused on the four fixes above.
+- Demo status: the vertical slice is implemented, with the full setup still to be verified across machines. Furkan Kırat's NVIDIA machine is designated for the demo, with a precomputed scene and a backup recording planned. Generation remains a standalone experiment. The 21 Dec slot is 15:40–16:00, including questions and a hard 20-minute limit.
+- Built and committed my WP3 logbook on the team website, consolidating the backend Git history, meeting participation, challenges and project evidence. ([1e7cb0e](https://github.com/revivant-t2623/revivant-t2623.github.io/commit/1e7cb0ea9afc30a18ec3ea7e06a6b7c17c5c8f94))
 
-## 2026-12-16 - Weekly meeting and analysis report
-- The weekly meeting was scheduled for 19:30. The published meeting note contains a blank template for 16 Dec, so there is no recorded discussion to summarize.
-- The team set the first draft of the Analysis and Requirements Report for that night and its submission for 18 Dec, followed by code freeze and demo preparations.
-- [Weekly meeting record](../../../meetings/#2026-12-13)
+## 2026-12-18 - Analysis and Requirements Report submitted
+- Contributed to the Analysis and Requirements Report. My assigned sections were the introduction, functional requirements, pseudo requirements and new system scenarios. I wrote the scenarios used by Gökay for the use-case model.
+- The report formalized my WP3 leadership with Berke Halavurt as a member and my involvement in WP4 and WP5. The backend package continues through May 2027, with real-time synchronization and fuller collaboration among the spring tasks.
+- Documented my individual learning in section 4.6.4: building REST APIs with FastAPI, token-based authentication, queue serialization, Windows-specific handling of write-once media and Docker Compose service dependencies. I used technical documentation and Swagger UI to test project creation, upload, reconstruction requests, monitoring and result retrieval.
+- The team finalized the report and Dilara submitted it at approximately 01:35 on 18 Dec, ahead of the 10:00 deadline. Survey interviews were still in progress, with the results to be written up from the responses.
+- [Analysis and Requirements Report](../../../deliverables/T2623_Analysis_and_Requirements_Report.pdf)
 
-## 2026-12-15 - Instructor meeting and report checkpoint
-- Attended the third instructor meeting, scheduled for 22:00. The meeting page has a placeholder but no recorded discussion or decisions.
-- Team deadlines were the analysis and requirements report first draft on 16 Dec, final submission on 18 Dec, survey evidence on 18 Dec and the 19 Dec code freeze. [Meeting record](../../../meetings/#2026-12-15)
+## 2026-12-16 - Weekly meeting, demo setup and report
+- Joined the 19:30 weekly meeting. We reviewed why the setup script failed for some of the team. The reconstruction worker's GPU image was about 30 GB, and I could not finish downloading it.
+- We agreed that Furkan Kırat would roll back the recent launcher changes and run the pipeline manually on an NVIDIA machine, with a second input run if possible. The full one-command setup was scheduled for further work after exams.
+- Discussed a spring deployment with one hosted GPU server handling the API and worker, so users can access Revivant through a browser.
+- Reviewed the planned UI and backend improvements: collaboration, username-based sign-in and password recovery, updated notes, and clearer coverage indicators. Generation was still standalone.
+- Our report first draft was due that night. My scenarios were needed by Gökay to build the use-case model.
+- [Weekly meeting minutes](../../../meetings/?files#2026-12-16)
+
+## 2026-12-15 - Instructor meeting and report split
+- Attended the third course instructor meeting at 22:00 and the subsequent team meeting around 23:00.
+- The instructor clarified that the Analysis and Requirements Report expands the PSD subsystems into class models and project planning. We agreed to omit dynamic models.
+- We discussed a visual, evidence-led demonstration with a hard 20-minute limit. Mock-ups, Postman and recordings could be used for parts awaiting integration.
+- The team assigned me the introduction, functional requirements, pseudo requirements and new use-case scenarios. Berke and I were paired for review.
+- Agreed to finish the report draft by 16 Dec at 23:59 for submission on 18 Dec at 10:00.
+- [Meeting minutes](../../../meetings/?files#2026-12-15)
 
 ## 2026-12-09 - Integration and demo planning
 - Attended the weekly meeting to plan the remaining scope and integration after the initial work-package merges.
@@ -64,7 +80,7 @@ Senior developer, WP3 (backend and infrastructure). Entries are based on my Git 
 - Attended the team meeting and second course instructor meeting. We reviewed the PSD, split the remaining work and confirmed the 23 Nov deadline.
 - Discussed the final lost-place reconstruction idea, scope and feedback from the Innovation Expert, and whether market demand mattered for grading. The instructor clarified that document consistency and quality, demo evidence and user evaluation were the priorities.
 - Reviewed the PSD requirements: clear architecture diagrams, privacy responsibilities, consistent testable requirements and evidence from research.
-- [Meeting minutes](../../../meetings/#2026-11-18)
+- [Meeting minutes](../../../meetings/#2026-11-18) · [Submitted meeting minutes report](../../../deliverables/T2623_Meeting_Minutes_Report_02_18_Nov.pdf)
 
 ## 2026-11-06 - AFAD follow-up
 - Reached the person AFAD had forwarded me to after my initial email. They said they had no unit that could assist with this use case and suggested finding people in affected areas or contacting local aid organizations.
