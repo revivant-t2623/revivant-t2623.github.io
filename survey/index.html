@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revivant survey results</title>
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+<meta name="description" content="Results of the Revivant (CS491, T2623) user survey: eight people tried a pre-computed scene and answered a short questionnaire.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+  .stat { border: 1px solid var(--line); padding: 12px 14px; background: var(--soft); }
+  .stat b { display: block; font-size: 26px; line-height: 1.2; font-weight: 600; }
+  .stat span { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+  .bars { margin: 12px 0 16px; }
+  .bar { display: grid; grid-template-columns: 190px 1fr 44px; gap: 10px; align-items: center; margin: 8px 0; font-size: 15px; }
+  .bar .track { height: 14px; background: var(--soft); border: 1px solid var(--line); position: relative; }
+  .bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--link); }
+  .bar .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .scale { display: grid; grid-template-columns: 190px 1fr 44px; gap: 10px; font-size: 12px; color: var(--muted); }
+  .scale div:nth-child(2) { display: flex; justify-content: space-between; }
+  @media (max-width: 560px) { .bar, .scale { grid-template-columns: 1fr 40px; } .bar .label { grid-column: 1 / -1; } .scale div:first-child { display: none; } }
+  .split { display: flex; height: 22px; border: 1px solid var(--line); margin: 8px 0 6px; font-size: 13px; line-height: 20px; }
+  .split div { color: #fff; text-align: center; white-space: nowrap; overflow: hidden; }
+  .split .a { background: #3f7a32; }
+  .split .b { background: #9a6b12; }
+  ul.key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+  ul.key i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  blockquote { margin: 0 0 12px; padding: 4px 0 4px 14px; border-left: 3px solid var(--line); }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo-mark.svg" alt="" width="20" height="20">Revivant</a>
+    <a class="link" href="../">Project</a>
+    <a class="link" href="../todo/">Tasks</a>
+    <a class="link" href="../meetings/">Meetings</a>
+    <a class="link" href="../logbook/">Logbooks</a>
+    <a class="link" href="../deliverables/">Deliverables</a>
+    <a class="link" href="../tech-stack/">Tech Stack</a>
+    <a class="link" href="./" aria-current="page">Survey results</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="page">
+      <h1>Survey results</h1>
+      <p class="muted">Eight people, about ten minutes each, one pre-computed scene. From Section 4.6.1 of the <a href="../deliverables/T2623_Analysis_and_Requirements_Report.pdf">Analysis and Requirements Report</a> and the survey slide of the CS491 demo presentation.</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>7 of 8</b><span>would use it for their own lost place (rated 4 or 5 of 5)</span></div>
+      <div class="stat"><b>5 of 8</b><span>feel a tie to a lost or inaccessible place</span></div>
+      <div class="stat"><b>4 of 8</b><span>uneasy about uploading personal photos or videos (4 or more of 5)</span></div>
+      <div class="stat"><b>7.4 / 10</b><span>overall rating, average</span></div>
+    </div>
+
+    <h2>How we ran it</h2>
+    <ul>
+      <li>Each person spent about ten minutes in a pre-computed Revivant scene, then filled in a short questionnaire in Turkish.</li>
+      <li>Six were aged 18-24 and two were aged 25-34.</li>
+      <li>Taking part was voluntary. Some participants agreed to be filmed for the demo, at their own choice.</li>
+      <li>Everyone came from our own circle, so we read the results as a signal, not proof. A proper usability study is planned for CS492.</li>
+    </ul>
+
+    <h2>Experience ratings</h2>
+    <p class="muted small">Average on a five-point scale (1 = low, 5 = high).</p>
+    <div class="bars" role="list">
+      <div class="bar" role="listitem"><span class="label">Realism of the scene</span><span class="track"><span class="fill" style="width:72%"></span></span><span class="val">3.6</span></div>
+      <div class="bar" role="listitem"><span class="label">Feeling of being there</span><span class="track"><span class="fill" style="width:68%"></span></span><span class="val">3.4</span></div>
+      <div class="bar" role="listitem"><span class="label">Comfort of the controls</span><span class="track"><span class="fill" style="width:82%"></span></span><span class="val">4.1</span></div>
+      <div class="scale" aria-hidden="true"><div></div><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div></div></div>
+    </div>
+    <p>The controls scored highest. Realism and presence are above the midpoint but leave room: participants pointed at blur and floating fragments (see below).</p>
+
+    <h2>Telling generated from reconstructed</h2>
+    <p>Asked whether they could tell generated content from the content rebuilt from photos:</p>
+    <div class="split" role="img" aria-label="Yes: 5 of 8. With difficulty: 3 of 8. No: 0 of 8.">
+      <div class="a" style="width:62.5%">yes · 5</div>
+      <div class="b" style="width:37.5%">with difficulty · 3</div>
+    </div>
+    <ul class="key">
+      <li><i style="background:#3f7a32"></i>Yes, 5</li>
+      <li><i style="background:#9a6b12"></i>With difficulty, 3</li>
+      <li><i style="border:1px solid var(--line)"></i>No, 0</li>
+    </ul>
+    <p>Nobody said they could not tell. That supports keeping generated regions as a separate, clearly marked layer.</p>
+
+    <h2>Would they use it?</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Question</th><th>Result</th></tr>
+        <tr><td>Would use Revivant for their own lost place</td><td>7 of 8 rated 4 or 5 of 5</td></tr>
+        <tr><td>Uneasy about uploading personal photos or videos</td><td>4 of 8 rated 4 or more of 5</td></tr>
+        <tr><td>Overall rating</td><td>7.4 of 10, average</td></tr>
+      </table>
+    </div>
+    <p>Interest is high, but half the group worries about privacy. That backs the privacy design in Section 4.2.4 of the report and the role-based access controls (FR8): privacy stays first.</p>
+
+    <h2>What they said</h2>
+    <h3>Most striking moment</h3>
+    <blockquote>Walking from the kitchen into the living room of the test scene.</blockquote>
+    <h3>What was missing</h3>
+    <blockquote>More detail on small objects, and clearer labels on generated regions.</blockquote>
+    <h3>Artifacts they noticed</h3>
+    <blockquote>Blur around window frames, and floating fragments near the ceiling.</blockquote>
+    <p class="muted small">Summaries of the most common answers, translated from Turkish. Individual responses stay private.</p>
+
+    <h2>What we take into CS492</h2>
+    <ul>
+      <li>Label generated regions more clearly in the viewer, alongside the work on 3D-consistent generation.</li>
+      <li>Keep privacy controls (roles, invitations, export controls) at the centre of the spring work.</li>
+      <li>Run a larger usability study with people outside our circle, alongside PSNR, SSIM and LPIPS measurements.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Revivant, team T2623</div>
+</footer>
+<script type="module" src="../assets/nav-auth.js"></script>
+</body>
+</html>
