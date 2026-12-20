@@ -24,21 +24,109 @@
   <div class="wrap">
     <header class="page">
       <h1>Revivant</h1>
-      <p class="muted">CS491 Senior Design Project, team T2623, Fall 2026</p>
+      <p>Walk through a lost place again, rebuilt in 3D from the photos and videos you already have.</p>
+      <p class="muted small">CS491 Senior Design Project, team T2623, Fall 2026</p>
     </header>
 
-    <p>Revivant is a 3D reconstruction and viewing platform based on Gaussian Splatting. Users upload photos and videos of a place that no longer exists or can't be visited anymore (a house that was demolished, a family home lost in the 6 February 2023 earthquakes, etc.) and get a 3D version of it they can walk around in from the browser.</p>
-    <p>We mainly focus on indoor residential spaces. Outdoor areas are possible if there are enough pictures.</p>
+    <figure class="wide">
+      <a href="assets/figures/a05-coverage.jpg"><img src="assets/figures/a05-coverage.jpg" width="1280" height="720" alt="Revivant viewer showing a bedroom rebuilt from 212 photos. A corner of the ceiling no photo covered is striped yellow, a weakly covered area is pink, and a generated wall shelf is tinted violet and labelled. The Coverage panel on the right says 81% of the room was rebuilt from the user's photos."></a>
+      <figcaption><b>Coverage view.</b> A room rebuilt from 212 old photos. The corner no photo saw is striped yellow instead of being made up; the one generated shelf is violet and labelled. Mockup from the Analysis and Requirements Report, sample data.</figcaption>
+    </figure>
 
-    <h2>Pipeline</h2>
-    <ol>
-      <li>User uploads photos / videos (JPEG, PNG, HEIC, MP4). Originals are stored without changes.</li>
-      <li>Frames are extracted from videos, blurry and duplicate images are filtered out.</li>
-      <li>COLMAP estimates the camera poses.</li>
-      <li>gsplat trains the Gaussian Splatting model on the GPU.</li>
-      <li>The result is exported as <code>.splat</code> and opened in the web viewer (first person, WASD + mouse).</li>
+    <h2>The problem</h2>
+    <p>People keep photos and videos of places that mattered to them: a childhood home, a grandparent's living room, a flat lost in the 6 February 2023 earthquakes. Once the place is demolished, renovated or out of reach, those photos are all that's left, and a stack of photos doesn't let you stand in the room again.</p>
+    <p>Current 3D tools don't help here, because almost all of them expect you to go to the place and scan it. The photos people actually have were never taken for 3D: they're old, few, from different phones, and they miss whole parts of the room.</p>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Tool</th><th>Place no longer has to exist</th><th>Works from old personal photos</th><th>Walkable 3D</th><th>Private homes</th></tr>
+        <tr><td>Polycam, Scaniverse</td><td class="n">no, new scan</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
+        <tr><td>Matterport</td><td class="n">no, on-site scan</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
+        <tr><td>Apple Photos Spatial Scenes</td><td class="y">yes</td><td class="p">one photo</td><td class="n">no, moving photo</td><td class="y">yes</td></tr>
+        <tr><td>Rekrei (Project Mosul)</td><td class="y">yes</td><td class="p">public photos</td><td class="y">yes</td><td class="n">no, heritage sites</td></tr>
+        <tr><td>Google Street View</td><td class="p">old images</td><td class="n">no</td><td class="n">no, panoramas</td><td class="n">no, exteriors</td></tr>
+        <tr class="us"><td>Revivant</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+      </table>
+    </div>
+    <p class="muted small">Summarised from Table 1 of the <a href="deliverables/T2623_Analysis_and_Requirements_Report.pdf">Analysis and Requirements Report</a>.</p>
+
+    <h2>What Revivant does</h2>
+    <p>Revivant is a 3D reconstruction and viewing platform based on Gaussian Splatting. You upload the photos and videos you already have of a place, and get a 3D version of it you can walk around in from the browser. We mainly focus on indoor residential spaces; outdoor areas work if there are enough pictures.</p>
+    <ol class="flow">
+      <li><b>Upload</b>photos and videos (JPEG, PNG, HEIC, MP4); originals kept as is</li>
+      <li><b>Filter</b>extract video frames, drop blurry and duplicate images</li>
+      <li><b>COLMAP</b>estimate where each photo was taken</li>
+      <li><b>gsplat</b>train the Gaussian Splatting model on the GPU</li>
+      <li><b>Walk</b>export <code>.splat</code>, open in the browser (WASD + mouse)</li>
     </ol>
-    <p>Parts of the room that aren't covered by the photos are marked as missing instead of being filled in. Later, users will be able to fill gaps with prompt-based generation (SAM + diffusion inpainting), but generated content is always kept as a separate layer and labeled as generated.</p>
+    <p>Personal photos never cover a whole room, so the viewer is honest about what it knows. Every part of the scene is shown in one of four ways:</p>
+    <ul class="legend">
+      <li><span class="sw rebuilt"></span><span><b>Normal colours</b><br>rebuilt from your photos</span></li>
+      <li><span class="sw weak"></span><span><b>Pink</b><br>seen in only a few photos, may be blurry</span></li>
+      <li><span class="sw missing"></span><span><b>Yellow stripes</b><br>no photo saw it, left empty</span></li>
+      <li><span class="sw generated"></span><span><b>Violet + label</b><br>generated from a prompt, not from photos</span></li>
+    </ul>
+    <p>Later, users will be able to fill gaps with prompt-based generation (SAM + diffusion inpainting). Generated content is always kept as a separate layer, labelled, and left out of exports by default.</p>
+
+    <h2>The app, screen by screen</h2>
+    <p>Mockups of the planned interface from Appendix A of the report. Screens that already exist in the demo were extended; the rest were drawn in the same style. All sample data. Click a screen to open it full size.</p>
+
+    <h3>Sign in and projects <span class="tag now">in the fall demo</span></h3>
+    <div class="pair wide">
+      <figure>
+        <a href="assets/figures/a01-sign-in.jpg"><img src="assets/figures/a01-sign-in.jpg" width="1280" height="720" loading="lazy" alt="Sign-in screen with a photo of a room on the left and an email and password form on the right."></a>
+        <figcaption><b>A.1</b> Sign in. Invited users register with the address the invitation went to.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/a02-projects.jpg"><img src="assets/figures/a02-projects.jpg" width="1280" height="720" loading="lazy" alt="Project list with cards for each place, showing ready, rebuilding, queued and failed states, and the user's role."></a>
+        <figcaption><b>A.2</b> Your projects and ones shared with you, each with its reconstruction status and your role.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Upload and follow the reconstruction <span class="tag now">in the fall demo</span></h3>
+    <figure class="wide">
+      <a href="assets/figures/a03-upload-queue.jpg"><img src="assets/figures/a03-upload-queue.jpg" width="1280" height="720" loading="lazy" alt="Upload screen with dropped photos uploading, a rejected unsupported file, a previous failed attempt with an explanation, and a queue panel with estimated times and pipeline stages."></a>
+      <figcaption><b>A.3</b> Drop in photos and videos. Unsupported files are rejected with a reason. The right side shows your place in the GPU queue, estimated times and the current pipeline stage. A failed run says why ("only 18 of 64 photos could be placed") and lets you add photos and try again.</figcaption>
+    </figure>
+
+    <h3>Walk through it <span class="tag now">in the fall demo</span></h3>
+    <figure class="wide">
+      <a href="assets/figures/a04-first-visit-guide.jpg"><img src="assets/figures/a04-first-visit-guide.jpg" width="1280" height="720" loading="lazy" alt="First-visit guide over the 3D scene explaining drag to look, WASD to walk, Q and E for height, and what the scene colours mean."></a>
+      <figcaption><b>A.4</b> First visit: a short guide to the controls and the scene colours. The coverage view at the top of this page (A.5) is the same scene with the Coverage panel open.</figcaption>
+    </figure>
+
+    <h3>Notes, saved views and source photos <span class="tag now">notes and views in the demo</span> <span class="tag">tours and photos in spring</span></h3>
+    <figure class="wide">
+      <a href="assets/figures/a06-notes.jpg"><img src="assets/figures/a06-notes.jpg" width="1280" height="720" loading="lazy" alt="Numbered note markers in the 3D room; one open note reads that dad wrote his whole thesis at this desk. A Notes panel lists notes from family members."></a>
+      <figcaption><b>A.6</b> Click a spot and leave a memory there. Each note is a numbered marker with author and date, and family members can reply.</figcaption>
+    </figure>
+    <div class="pair wide">
+      <figure>
+        <a href="assets/figures/a07-views-tours.jpg"><img src="assets/figures/a07-views-tours.jpg" width="1280" height="720" loading="lazy" alt="A guided tour playing in the room, with a caption about the window, and a panel of saved views and tour stops."></a>
+        <figcaption><b>A.7</b> Saved views, chained into a guided tour with a caption and duration per stop.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/a08-source-photos.jpg"><img src="assets/figures/a08-source-photos.jpg" width="1280" height="720" loading="lazy" alt="Camera frustums in the scene marking where each source photo was taken, with one original photo overlaid."></a>
+        <figcaption><b>A.8</b> Each original photo shown where it was taken. Look from that spot and overlay the photo to compare.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Fill a gap from memory <span class="tag">stretch / spring</span></h3>
+    <figure class="wide">
+      <a href="assets/figures/a09-generation.jpg"><img src="assets/figures/a09-generation.jpg" width="1280" height="720" loading="lazy" alt="Two generated drafts of a wall shelf compared side by side with a slider, tinted violet, with a Generate panel holding the prompt and version list."></a>
+      <figcaption><b>A.9</b> Select a missing region and describe what was there. Each result is a version you can compare side by side, accept as a separate labelled layer, or revert. Drafts never change the rebuilt scene. In the current demo generation only works as a standalone experiment.</figcaption>
+    </figure>
+
+    <h3>Share and export <span class="tag">spring</span></h3>
+    <div class="pair wide">
+      <figure>
+        <a href="assets/figures/a10-sharing.jpg"><img src="assets/figures/a10-sharing.jpg" width="1280" height="720" loading="lazy" alt="Share dialog inviting people by email as viewer, contributor or editor, with a member list. Link sharing is off."></a>
+        <figcaption><b>A.10</b> Invite family as viewers, contributors or editors. Link sharing is off by default.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/a11-export.jpg"><img src="assets/figures/a11-export.jpg" width="1280" height="720" loading="lazy" alt="Export dialog choosing between .splat and .ply, with 'leave out generated content' ticked."></a>
+        <figcaption><b>A.11</b> Export as <code>.splat</code> or <code>.ply</code>. Generated content is left out unless you ask, and then saved as a separate file.</figcaption>
+      </figure>
+    </div>
 
     <h2>Scope for the fall demo</h2>
     <p>For this semester we're aiming for one working end-to-end flow: log in, create a project, upload photos of a room, see the job status, walk through the result.</p>
@@ -67,7 +155,11 @@
     </ul>
     <p>Note: a reconstruction can look realistic without being accurate. It isn't meant for structural assessment or as a therapy tool.</p>
 
-    <h2>Tools</h2>
+    <h2>How it's built</h2>
+    <figure>
+      <a href="assets/figures/architecture.png"><img src="assets/figures/architecture.png" width="1024" height="975" loading="lazy" alt="Architecture diagram: a browser web client talks to an application server with an API gateway, job queue, project service and auth; the server sends jobs to a GPU processing worker for preprocessing, pose estimation, Gaussian Splatting training, coverage and generation; both use storage for the project database and media files."></a>
+      <figcaption><b>Figure 1.</b> Four parts: web client, application server, GPU worker, storage. Long GPU jobs run in the worker so the app stays responsive.</figcaption>
+    </figure>
     <p>COLMAP, gsplat, PyTorch / CUDA, ffmpeg, SAM, a local diffusion inpainting model, WebGL 2.0, TypeScript, Python (FastAPI, not final), Docker Compose.</p>
 
     <h2>Team</h2>
