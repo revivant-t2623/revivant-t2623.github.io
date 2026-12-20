@@ -106,6 +106,21 @@
   .pens .small { font: 11px var(--sans); padding: 2px 8px; cursor: pointer; background: #efe5cc; border: 1px solid #b8a98a; color: #4b3f2f; }
   .pens .small.on { background: #1f8a46; color: #fff; border-color: #1f8a46; }
 
+  /* photo: a print taped onto the page */
+  .photo { margin: 6px auto 0; max-width: 560px; background: #fdfbf5; padding: 10px 10px 4px; transform: rotate(.6deg);
+           box-shadow: 2px 3px 8px rgba(0,0,0,.3); position: relative; }
+  .block:nth-child(even) .photo { transform: rotate(-.7deg); }
+  .photo::before, .photo::after { content: ""; position: absolute; top: -9px; width: 70px; height: 20px;
+                                  background: rgba(240,230,170,.75); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .photo::before { left: -14px; transform: rotate(-28deg); }
+  .photo::after { right: -14px; transform: rotate(28deg); }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo a { display: block; }
+  .photo figcaption { text-align: center; color: #4b3f2f; font-size: 22px; line-height: var(--line); padding-top: 2px; min-height: 8px; }
+  .photo select, .photo input { display: block; width: 100%; margin: 6px 0 0; font: 12px var(--sans); padding: 3px 4px;
+                                background: #efe5cc; border: 1px solid #b8a98a; color: #4b3f2f; }
+  .photo input.cap { font: 20px var(--hand); background: transparent; border: 0; border-bottom: 1px dashed #b8a98a; text-align: center; }
+
   /* little per-block tools while editing */
   .tools { position: absolute; right: -34px; top: 0; display: flex; flex-direction: column; gap: 3px; }
   .tools button { width: 26px; height: 24px; font: 12px var(--sans); cursor: pointer; background: #efe5cc; border: 1px solid #b8a98a; color: #4b3f2f; padding: 0; }
@@ -151,6 +166,7 @@
 
 <div class="help">
   <p>Anyone can read this diary. Only Dilara can write in it.</p>
+  <p>Photos: put the file in <code>diary/photos/</code>, list it in <code>photos/index.json</code>, push, then add it to a page with &ldquo;▣ photo&rdquo;.</p>
 </div>
 
 <script type="module">
@@ -161,6 +177,10 @@ const BOOK = "diary/dilara-erbenzer/pages";
 const LOCAL = new URLSearchParams(location.search).has("local");
 const LOCAL_KEY = "dilara-diary-local";
 const PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+// photos are files committed next to this page (photos/index.json lists them), never outside links
+const PHOTO = /^photos\/[A-Za-z0-9._-]+\.(webp|jpe?g|png)$/;
+let photoList = null;
+const loadPhotos = async () => photoList ??= await fetch("photos/index.json").then(r => r.ok ? r.json() : []).catch(() => []);
 const statusEl = document.getElementById("status");
 const pageEl = document.getElementById("page");
 const $ = id => document.getElementById(id);
@@ -275,7 +295,8 @@ function render() {
     const row = el("div", "add-row");
     [["✎ write", { type: "text", text: "" }],
      ["✐ draw", { type: "drawing", src: "" }],
-     ["</> code", { type: "code", lang: "", code: "" }]].forEach(([label, block]) => {
+     ["</> code", { type: "code", lang: "", code: "" }],
+     ["▣ photo", { type: "photo", src: "", caption: "" }]].forEach(([label, block]) => {
       const btn = el("button", null, label);
       btn.type = "button";
       btn.addEventListener("click", () => { p.blocks.push({ ...block }); render(); scheduleSave(); });
@@ -292,6 +313,7 @@ function renderBlock(p, b, i) {
   if (b.type === "text") wrap.append(editing ? textEditor(b) : el("div", "text", b.text || ""));
   else if (b.type === "code") wrap.append(codeCard(b));
   else if (b.type === "drawing") wrap.append(editing ? drawingEditor(b) : drawingView(b));
+  else if (b.type === "photo") wrap.append(photoCard(b));
   else return wrap;
 
   if (editing) {
@@ -349,6 +371,34 @@ function codeCard(b) {
     card.append(pre);
   }
   return card;
+}
+
+function photoCard(b) {
+  const f = el("figure", "photo");
+  const img = el("img");
+  img.loading = "lazy";
+  img.alt = b.caption || "a photo";
+  const show = () => { img.hidden = !PHOTO.test(b.src || ""); if (!img.hidden) img.src = b.src; };
+  show();
+  if (!editing) {
+    if (img.hidden) return f;
+    const a = el("a"); a.href = b.src; a.append(img); f.append(a);
+    if (b.caption) f.append(el("figcaption", null, b.caption));
+    return f;
+  }
+  const sel = el("select");
+  sel.append(new Option("choose a photo…", ""));
+  loadPhotos().then(list => {
+    list.forEach(p => { if (PHOTO.test(p.src)) sel.append(new Option(p.label || p.src, p.src)); });
+    sel.value = b.src || "";
+  });
+  sel.addEventListener("change", () => { b.src = sel.value; show(); scheduleSave(); });
+  const cap = el("input", "cap");
+  cap.placeholder = "caption (optional)";
+  cap.value = b.caption || "";
+  cap.addEventListener("input", () => { b.caption = cap.value; img.alt = cap.value || "a photo"; scheduleSave(); });
+  f.append(img, sel, cap);
+  return f;
 }
 
 function drawingView(b) {
