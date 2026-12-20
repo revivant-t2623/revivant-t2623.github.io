@@ -1,34 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berke Halavurt - Revivant logbook</title>
-<link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<style>
-  #log h2 { font-size: 18px; }
-  p.back { margin: 20px 0 0; }
-  #log pre { background: var(--soft); padding: 8px; overflow-x: auto; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe5d3">
+  <title>Logbook | Berke Halavurt</title>
+  <link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="album.css">
 </head>
 <body>
-<main>
-  <div class="wrap">
-    <p class="back"><a href="../">&laquo; Back to all logbooks</a></p>
-    <header class="page">
-      <h1>Berke Halavurt</h1>
-      <p class="muted">Full-stack developer · WP5 · Web app and demo lead · <code>client/</code></p>
-    </header>
-    <div id="log"><p class="muted">Loading...</p></div>
+
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Berke Halavurt<span class="brand-separator"> / </span>Logbook</span>
+    </a>
+    <nav aria-label="Logbook">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="entries/">Entries</a>
+    </nav>
+    <a class="return" href="../">← All logbooks</a>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="eyebrow">REVIVANT · TEAM T2623 · WP5</p>
+      <h1 id="name">Berke<br>Halavurt<span>.</span></h1>
+      <p class="role">Full-stack developer <span>·</span> WP5 web app <span>·</span> Introduces the demo</p>
+      <p class="hero-description">
+        I started the web app that people use to bring back a room they remember: I chose the
+        framework, set up the client against a mock API and built its first screens. I also wrote
+        the standards, ethics and learning sections of our report, and I introduce the demo.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="entries/">Read the entries</a>
+        <a class="button secondary" href="https://github.com/revivant-t2623/cs491-revivant/tree/main/client">View the client code</a>
+      </div>
+    </div>
+    <figure class="print corners">
+      <svg viewBox="0 0 300 210" role="img" aria-label="A line drawing of a small house">
+        <g fill="none" stroke="#6b4f3a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M20 182 H280"/>
+          <path d="M70 182 V100 L150 46 L230 100 V182"/>
+          <path d="M56 110 L150 40 L244 110"/>
+          <rect x="132" y="128" width="36" height="54"/>
+          <rect x="88" y="116" width="30" height="26"/>
+          <path d="M103 116 V142 M88 129 H118"/>
+          <rect x="182" y="116" width="30" height="26"/>
+          <path d="M197 116 V142 M182 129 H212"/>
+          <path d="M190 64 V44 H206 V76"/>
+          <path d="M258 182 V150"/>
+          <circle cx="258" cy="138" r="14"/>
+        </g>
+        <circle cx="160" cy="157" r="2.5" fill="#8e3b2c"/>
+      </svg>
+      <figcaption>the room you remember</figcaption>
+    </figure>
+  </section>
+
+  <div class="metrics" aria-label="Logbook in numbers">
+    <div><strong data-entry-count>—</strong><span>Log entries</span></div>
+    <div><strong>03</strong><span>Report sections</span></div>
+    <div><strong>12</strong><span>Team and instructor meetings</span></div>
+    <div><strong>01</strong><span>Framework decision (ADR-006)</span></div>
+  </div>
+
+  <section class="panel corners" aria-labelledby="flow-title">
+    <div class="panel-head">
+      <h2 id="flow-title">The web app flow</h2>
+      <a href="https://github.com/revivant-t2623/cs491-revivant/tree/main/client">client/</a>
+    </div>
+    <p class="panel-note">The path a user takes through WP5, the part of the demo I introduce.</p>
+    <ol class="flow">
+      <li><span class="step">STEP 01</span><strong>Sign in</strong><span>Account with a one-time recovery code; the token lives only in this tab.</span></li>
+      <li><span class="step">STEP 02</span><strong>Projects</strong><span>One project per place, shared with family as viewers or contributors.</span></li>
+      <li><span class="step">STEP 03</span><strong>Upload</strong><span>Photos and videos with a progress bar; originals are stored unchanged.</span></li>
+      <li><span class="step">STEP 04</span><strong>Rebuild</strong><span>Plain-language stages while the single GPU rebuilds the room, about half an hour.</span></li>
+      <li><span class="step">STEP 05</span><strong>Walk through</strong><span>The scene in the browser, with weak spots marked, notes and saved views.</span></li>
+    </ol>
+  </section>
+
+  <div class="dashboard">
+    <section class="panel corners" aria-labelledby="recent-title">
+      <div class="panel-head">
+        <h2 id="recent-title">Recent entries</h2>
+        <a href="entries/">All entries</a>
+      </div>
+      <ol class="timeline" id="recent-entries"><li class="muted">Loading entries…</li></ol>
+    </section>
+
+    <div>
+      <section class="panel corners" aria-labelledby="profile-title">
+        <div class="panel-head"><h2 id="profile-title">Profile</h2></div>
+        <div class="identity">
+          <div class="monogram" aria-hidden="true">BH</div>
+          <div>
+            <a href="https://github.com/halavurtberke86">halavurtberke86</a>
+            <p>Full-stack developer · WP5 web app</p>
+          </div>
+        </div>
+        <dl class="profile-details">
+          <div><dt>Component</dt><dd><code>client/</code></dd></div>
+          <div><dt>Stack</dt><dd>React 19 · TypeScript · Vite 7 · React Router</dd></div>
+          <div><dt>Built</dt><dd>App skeleton, mock API, sign-in, register, project list, new project, project page</dd></div>
+          <div><dt>Report</dt><dd>4.1.2 Standards · 4.5 Ethics · 4.6 New Knowledge and Learning</dd></div>
+          <div><dt>Review pairs</dt><dd>Muhammet Furkan (WP3) · Gökay (WP4)</dd></div>
+          <div><dt>Demo</dt><dd>Demo environment, live flow, stack and dataset, survey results, next steps</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel corners" aria-labelledby="milestones-title">
+        <div class="panel-head">
+          <h2 id="milestones-title">Team milestones</h2>
+          <a href="../../">Project</a>
+        </div>
+        <ul class="schedule">
+          <li><time datetime="2026-10-22">22 OCT</time><span>Innovation Expert presentation</span></li>
+          <li><time datetime="2026-11-23">23 NOV</time><span>Project Specification Document</span></li>
+          <li><time datetime="2026-12-18">18 DEC</time><span>Analysis and Requirements Report</span></li>
+          <li><time datetime="2026-12-21">21 DEC</time><span>Fall demo, 15:40–16:00</span></li>
+        </ul>
+      </section>
+    </div>
   </div>
 </main>
 
-<footer class="site">
-  <div class="wrap">Edit <code>logbook/berke-halavurt/log.md</code> to add entries.</div>
+<footer class="shell site-footer">
+  <span>Berke Halavurt · Revivant T2623</span>
+  <span>CS 491 / Fall 2026</span>
 </footer>
-<script src="../logbook.js"></script>
+
+<script src="album.js"></script>
 </body>
 </html>
