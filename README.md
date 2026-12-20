@@ -9,6 +9,7 @@ Served by GitHub Pages at https://revivant-t2623.github.io
 | `/meetings/` (`meetings/index.html`) | Meeting notes, rendered from Markdown in `meetings/notes/` |
 | `/logbook/` (`logbook/index.html`) | One logbook per member, each rendered from `logbook/<name>/log.md` |
 | `/deliverables/` (`deliverables/index.html`) | Submitted course documents as PDFs (IDs, emails and signatures blacked out) |
+| `/tech-stack/` (`tech-stack/index.html`) | Tech stack, codebase breakdown, and Docker image sizes |
 
 ## Adding a logbook entry
 Add a `## YYYY-MM-DD - short title` heading at the top of `logbook/<your-name>/log.md` with a few bullet points under it, then push.

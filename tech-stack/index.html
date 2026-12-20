@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revivant tech stack</title>
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+<meta name="description" content="Revivant tech stack, codebase breakdown, and Docker image sizes (CS491, T2623).">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  :root {
+    --ts-track: #e6e6e4;
+    --ts-prod: var(--link);
+    --ts-test: #8fb4e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ts-track: #2f2f2f;
+      --ts-test: #3d5f8a;
+    }
+  }
+
+  .ts-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0 4px;
+  }
+  .ts-segmented {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .ts-segmented button {
+    appearance: none;
+    border: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    padding: 3px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ts-segmented button + button {
+    border-left: 1px solid var(--line);
+  }
+  .ts-segmented button:hover {
+    color: var(--ink);
+  }
+  .ts-segmented button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .ts-controls button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0 8px;
+  }
+  .kpi {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Section Headings with inline metadata */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 32px 0 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .section-meta {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: Menlo, Consolas, monospace;
+  }
+
+  /* Language donut + bar */
+  .lang-layout {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .donut-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+  }
+  .donut-wrap svg {
+    width: 180px;
+    height: 180px;
+    transform: rotate(-90deg);
+    display: block;
+  }
+  .donut-seg {
+    transition: stroke-width 150ms ease, opacity 150ms ease;
+    cursor: pointer;
+  }
+  .donut-seg:hover,
+  .donut-seg.active {
+    stroke-width: 28;
+  }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    padding: 16px;
+  }
+  .donut-center-val {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .donut-center-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .lang-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--ts-track);
+    gap: 1px;
+    margin-bottom: 10px;
+  }
+  .lang-bar-seg {
+    height: 100%;
+    transition: width 240ms ease, opacity 150ms ease;
+    cursor: pointer;
+  }
+  .lang-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .legend-row {
+    display: grid;
+    grid-template-columns: 10px minmax(100px, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 6px;
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .legend-row:hover,
+  .legend-row.active {
+    background: var(--soft);
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .legend-name {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .legend-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .legend-pct {
+    font-weight: 600;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 13px;
+    min-width: 46px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .ts-note {
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .ts-note strong {
+    color: var(--ink);
+  }
+  .ts-note-accent {
+    border-left: 3px solid var(--link);
+  }
+
+  /* Work package stacked bars */
+  .pkg-legend {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .pkg-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pkg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pkg-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pkg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .pkg-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pkg-path {
+    font-family: Menlo, Consolas, monospace;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .pkg-role {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pkg-nums {
+    font-family: Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pkg-nums strong {
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .pkg-track {
+    height: 10px;
+    background: var(--ts-track);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+  }
+  .pkg-fill-prod {
+    height: 100%;
+    background: var(--ts-prod);
+    transition: width 240ms ease;
+  }
+  .pkg-fill-test {
+    height: 100%;
+    background: var(--ts-test);
+    transition: width 240ms ease;
+  }
+
+  /* Docker section */
+  .docker-heading {
+    font-size: 15px;
+    margin: 18px 0 8px;
+  }
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .service-item {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .service-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .service-img {
+    font-family: Menlo, Consolas, monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .badge {
+    display: inline-block;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .service-size {
+    font-family: Menlo, Consolas, monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .service-size span {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .bar-track {
+    height: 8px;
+    border-radius: 3px;
+    background: var(--ts-track);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .layer-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px;
+    gap: 10px;
+    align-items: center;
+  }
+  .layer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .layer-name {
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .layer-gb {
+    text-align: right;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Tech Stack Cards */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stack-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--wp-color, var(--link));
+    border-radius: 4px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stack-wp {
+    font-family: Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stack-title {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .chip small {
+    color: var(--muted);
+    font-family: Menlo, Consolas, monospace;
+    font-size: 11px;
+    margin-left: 3px;
+  }
+
+  .ts-source {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .lang-layout {
+      grid-template-columns: 1fr;
+    }
+    .legend-row {
+      grid-template-columns: 10px minmax(90px, 1fr) auto;
+    }
+    .legend-count {
+      display: none;
+    }
+  }
+  @media (max-width: 520px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .ts-controls { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo-mark.svg" alt="" width="20" height="20">Revivant</a>
+    <a class="link" href="../">Project</a>
+    <a class="link" href="../todo/">Tasks</a>
+    <a class="link" href="../meetings/">Meetings</a>
+    <a class="link" href="../logbook/">Logbooks</a>
+    <a class="link" href="../deliverables/">Deliverables</a>
+    <a class="link" href="./" aria-current="page">Tech Stack</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="page">
+      <h1 data-i18n="techStackTitle">Tech Stack &amp; System Footprint</h1>
+      <p class="muted" data-i18n="subtitle">Live codebase breakdown, pinned stack versions, and Docker image sizes · measured 2026-12-20</p>
+      <div class="ts-controls" role="toolbar" aria-label="Dashboard controls">
+        <div class="ts-segmented" role="group" aria-label="Metric toggle">
+          <button type="button" id="btn-lines" aria-pressed="true" data-i18n="metricLines">Lines</button>
+          <button type="button" id="btn-bytes" aria-pressed="false" data-i18n="metricBytes">Bytes</button>
+        </div>
+        <div class="ts-segmented" role="group" aria-label="Language toggle">
+          <button type="button" id="btn-en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-tr" aria-pressed="false">TR</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key metrics">
+      <article class="kpi">
+        <span class="kpi-label" data-i18n="kpiCodeLabel">Source Codebase</span>
+        <span class="kpi-value" id="kpi-code-val">17,144 lines</span>
+        <span class="kpi-meta" id="kpi-code-meta" data-i18n="kpiCodeMeta">143 code files · 13,999 prod + 3,145 test</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label" data-i18n="kpiDockerLabel">Active Docker Stack</span>
+        <span class="kpi-value">32.25 GB</span>
+        <span class="kpi-meta" data-i18n="kpiDockerMeta">3 containers (runner + web + api) · GPU 31.5 GB</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label" data-i18n="kpiSubLabel">Architecture</span>
+        <span class="kpi-value" data-i18n="kpiSubVal">5 Work Packages</span>
+        <span class="kpi-meta" data-i18n="kpiSubMeta">worker · generation · server · viewer · client</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label" data-i18n="kpiVramLabel">Runtime GPU Budget</span>
+        <span class="kpi-value">&le; 2.4 GB VRAM</span>
+        <span class="kpi-meta" data-i18n="kpiVramMeta">RTX 4060 8 GB target · 100% local, zero cloud</span>
+      </article>
+    </section>
+
+    <section aria-labelledby="lang-heading">
+      <div class="section-head">
+        <h2 id="lang-heading" data-i18n="langTitle">Programming Languages</h2>
+        <span class="section-meta" id="lang-sub">143 files · 17,144 lines</span>
+      </div>
+      <div class="lang-layout">
+        <div class="donut-wrap">
+          <svg id="lang-donut" viewBox="0 0 200 200" role="img" aria-label="Programming language share donut chart"></svg>
+          <div class="donut-center">
+            <div class="donut-center-val" id="donut-val">55.3%</div>
+            <div class="donut-center-lbl" id="donut-lbl">Python</div>
+          </div>
+        </div>
+        <div>
+          <div class="lang-bar" id="lang-bar" aria-hidden="true"></div>
+          <div class="lang-legend" id="lang-legend"></div>
+        </div>
+      </div>
+      <div class="ts-note" data-i18n="langFootnote">
+        Also tracked (excluded from code %): <strong>18 JSON</strong> schema/config files (433 lines) · <strong>2 YAML</strong> Compose files (72 lines) · <strong>47 Markdown</strong> docs (2,862 lines)
+      </div>
+    </section>
+
+    <section aria-labelledby="pkg-heading">
+      <div class="section-head">
+        <h2 id="pkg-heading" data-i18n="pkgTitle">Codebase by Work Package</h2>
+        <div class="pkg-legend">
+          <span><i class="swatch" style="background: var(--ts-prod);"></i><span data-i18n="prodLbl">Production</span></span>
+          <span><i class="swatch" style="background: var(--ts-test);"></i><span data-i18n="testLbl">Tests</span></span>
+        </div>
+      </div>
+      <div class="pkg-list" id="pkg-list"></div>
+      <div class="ts-note" data-i18n="pkgFootnote">
+        Bar width is proportional to total lines per package · automated unit/integration tests cover <strong>worker/</strong>, <strong>server/</strong>, <strong>generation/</strong>, and <strong>scripts/</strong>.
+      </div>
+    </section>
+
+    <section aria-labelledby="docker-heading">
+      <div class="section-head">
+        <h2 id="docker-heading" data-i18n="dockerTitle">Docker Images &amp; Disk Footprint</h2>
+        <span class="section-meta" data-i18n="dockerSub">docker images &amp; docker system df -v · measured locally</span>
+      </div>
+
+      <h3 class="docker-heading" data-i18n="dockerActiveHead">Active Compose Stack — 32.25 GB Total</h3>
+      <div class="service-list" id="service-list"></div>
+      <div class="ts-note ts-note-accent" data-i18n="volumeNote">
+        <strong>Persistent volume:</strong> <code>revivant-data</code> = <strong>2.5 GB</strong> (SQLite DB + original uploads + reconstructed scenes). Base image <code>revivant-worker:dev</code> (<strong>30.9 GB</strong>) shares <strong>30.94 GB</strong> with <code>revivant-server-gpu:local</code> — only <strong>+521 MB</strong> extra on disk.
+      </div>
+
+      <h3 class="docker-heading" data-i18n="dockerLayerHead">Why is the GPU image 31.5 GB? (Layer Breakdown)</h3>
+      <div class="layer-list" id="layer-list"></div>
+      <p class="ts-note" data-i18n="layerNote">
+        Measured via <code>docker history</code> on <code>revivant-server-gpu:local</code>. Listed layers represent the main components inside the image; Docker Desktop's containerd image store reports total on-disk footprint (unpacked layers + content blobs) as <strong>31.5 GB</strong> (exact: 31,460,513,393 bytes).
+      </p>
+    </section>
+
+    <section aria-labelledby="stack-heading">
+      <div class="section-head">
+        <h2 id="stack-heading" data-i18n="stackTitle">Technology Stack</h2>
+      </div>
+      <div class="stack-grid" id="stack-grid"></div>
+    </section>
+
+    <p class="ts-source" data-i18n="footerRight">Source: git ls-files · manifests · docker images · docker history (2026-12-20)</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Revivant, team T2623</div>
+</footer>
+<script type="module" src="../assets/nav-auth.js"></script>
+<script>
+  (function () {
+    const LANGUAGES = [
+      { key: 'Python',     label: { en: 'Python',           tr: 'Python' },           files: 89, lines: 9477, bytes: 476440, color: '#2f5d7c' },
+      { key: 'TypeScript', label: { en: 'TypeScript / TSX', tr: 'TypeScript / TSX' }, files: 44, lines: 5161, bytes: 227378, color: '#3a8fd6' },
+      { key: 'CSS',        label: { en: 'CSS',              tr: 'CSS' },              files:  3, lines: 2260, bytes:  46609, color: '#7c5295' },
+      { key: 'Dockerfile', label: { en: 'Dockerfile',       tr: 'Dockerfile' },       files:  4, lines:  121, bytes:   6924, color: '#2f7d55' },
+      { key: 'SQL',        label: { en: 'SQL',              tr: 'SQL' },              files:  1, lines:   74, bytes:   2787, color: '#e0892b' },
+      { key: 'HTML',       label: { en: 'HTML',             tr: 'HTML' },             files:  2, lines:   51, bytes:   1902, color: '#b84a39' }
+    ];
+
+    const PACKAGES = [
+      { path: 'client/',     wp: 'WP5', role: { en: 'Web App',       tr: 'Web Uygulaması' },   files: 39, prod: 6395, test:    0, lines: 6395, linePct: 37.3, bytePct: 30.1 },
+      { path: 'server/',     wp: 'WP3', role: { en: 'API & Queue',   tr: 'API ve Kuyruk' },    files: 42, prod: 3109, test: 1191, lines: 4300, linePct: 25.1, bytePct: 25.5 },
+      { path: 'worker/',     wp: 'WP1', role: { en: '3DGS Pipeline', tr: '3DGS Pipeline' },    files: 30, prod: 2399, test: 1593, lines: 3992, linePct: 23.3, bytePct: 28.8 },
+      { path: 'generation/', wp: 'WP2', role: { en: 'SAM + Inpaint', tr: 'SAM + Inpainting' }, files: 19, prod:  922, test:  330, lines: 1252, linePct:  7.3, bytePct:  8.8 },
+      { path: 'viewer/',     wp: 'WP4', role: { en: 'WebGL 2.0',     tr: 'WebGL 2.0' },        files: 11, prod: 1093, test:    0, lines: 1093, linePct:  6.4, bytePct:  6.2 },
+      { path: 'scripts/',    wp: 'OPS', role: { en: 'Launcher',      tr: 'Başlatıcı' },        files:  2, prod:   81, test:   31, lines:  112, linePct:  0.7, bytePct:  0.6 }
+    ];
+
+    const DOCKER_SERVICES = [
+      {
+        image: 'revivant-server-gpu:local',
+        service: 'runner',
+        sizeText: '31.5 GB',
+        bytes: 31460513393,
+        pct: 97.5,
+        color: '#2f5d7c',
+        desc: {
+          en: 'Inherits revivant-worker:dev (30.9 GB shared) + 521 MB server venv & torch cache.',
+          tr: 'revivant-worker:dev tabanlı (30.9 GB ortak) + 521 MB server venv ve torch önbelleği.'
+        }
+      },
+      {
+        image: 'revivant-web:local',
+        service: 'web',
+        sizeText: '584 MB',
+        bytes: 584055827,
+        pct: 1.8,
+        color: '#3a8fd6',
+        desc: {
+          en: 'node:22-alpine + Vite 7 + React 19 + Three.js + SparkJS.',
+          tr: 'node:22-alpine + Vite 7 + React 19 + Three.js + SparkJS.'
+        }
+      },
+      {
+        image: 'revivant-server:local',
+        service: 'api',
+        sizeText: '207 MB',
+        bytes: 207203532,
+        pct: 0.6,
+        color: '#2f7d55',
+        desc: {
+          en: 'python:3.12-slim + FastAPI + Uvicorn + SQLite.',
+          tr: 'python:3.12-slim + FastAPI + Uvicorn + SQLite.'
+        }
+      }
+    ];
+
+    const GPU_LAYERS = [
+      {
+        gb: 9.36,
+        label: {
+          en: 'colmap/colmap:20261109.9263 base (Ubuntu 24.04 + CUDA 12.9.2 runtime + COLMAP 4.3-dev)',
+          tr: 'colmap/colmap:20261109.9263 tabanı (Ubuntu 24.04 + CUDA 12.9.2 runtime + COLMAP 4.3-dev)'
+        },
+        color: '#2f5d7c'
+      },
+      {
+        gb: 7.23,
+        label: {
+          en: 'PyTorch 2.9.1 + torchvision 0.24.1 (cu128 wheels)',
+          tr: 'PyTorch 2.9.1 + torchvision 0.24.1 (cu128)'
+        },
+        color: '#3a8fd6'
+      },
+      {
+        gb: 4.63,
+        label: {
+          en: 'CUDA 12.9 dev headers / nvcc + build-essential + ffmpeg',
+          tr: 'CUDA 12.9 dev başlıkları / nvcc + build-essential + ffmpeg'
+        },
+        color: '#7c5295'
+      },
+      {
+        gb: 2.07,
+        label: {
+          en: 'gsplat (SM 8.9 CUDA kernels) + trainer/worker deps + AlexNet LPIPS weights',
+          tr: 'gsplat (SM 8.9 CUDA çekirdekleri) + eğitim/worker bağımlılıkları + AlexNet LPIPS'
+        },
+        color: '#e0892b'
+      },
+      {
+        gb: 0.52,
+        label: {
+          en: 'server/Dockerfile.gpu venv + torch cache (revivant-server-gpu delta)',
+          tr: 'server/Dockerfile.gpu venv + torch önbelleği (revivant-server-gpu farkı)'
+        },
+        color: '#2f7d55'
+      }
+    ];
+
+    const STACK = [
+      {
+        wp: 'WP1 · worker/',
+        color: '#2f5d7c',
+        title: { en: 'Reconstruction Worker', tr: 'Rekonstrüksiyon Worker' },
+        chips: [
+          ['COLMAP', '4.3.0-dev CUDA'],
+          ['ALIKED + LightGlue', ''],
+          ['gsplat', '3DGS MCMC'],
+          ['PyTorch', '2.9.1'],
+          ['CUDA', '12.9'],
+          ['OpenCV', 'headless'],
+          ['Pillow + heif', ''],
+          ['FFmpeg', '']
+        ]
+      },
+      {
+        wp: 'WP2 · generation/',
+        color: '#7c5295',
+        title: { en: 'AI Completion', tr: 'YZ Tamamlama' },
+        chips: [
+          ['Meta SAM', ''],
+          ['transformers', '5.26.0'],
+          ['SD Inpainting', ''],
+          ['diffusers', '0.43.0'],
+          ['accelerate', '1.16.0'],
+          ['safetensors', ''],
+          ['huggingface_hub', '2.6.0']
+        ]
+      },
+      {
+        wp: 'WP3 · server/',
+        color: '#2f7d55',
+        title: { en: 'Backend & Queue', tr: 'Sunucu ve Kuyruk' },
+        chips: [
+          ['Python', '3.12'],
+          ['FastAPI', '0.165.1'],
+          ['Uvicorn', '0.55.0'],
+          ['SQLite', ''],
+          ['JSON Schema', '4.26.0'],
+          ['python-multipart', '0.0.34']
+        ]
+      },
+      {
+        wp: 'WP4 · viewer/',
+        color: '#e0892b',
+        title: { en: '3D Viewer', tr: '3B Görüntüleyici' },
+        chips: [
+          ['WebGL 2.0', ''],
+          ['Three.js', '0.180.0'],
+          ['SparkJS', '2.4.0'],
+          ['TypeScript', '5.9.3'],
+          ['Vite', '7.3.8']
+        ]
+      },
+      {
+        wp: 'WP5 · client/',
+        color: '#3a8fd6',
+        title: { en: 'Web Client', tr: 'Web İstemcisi' },
+        chips: [
+          ['React', '19.3.1'],
+          ['React Router', '8.5.3'],
+          ['TypeScript', '5.9.3'],
+          ['Vite', '7.3.8'],
+          ['Zero-CDN CSS', 'WCAG AA']
+        ]
+      }
+    ];
+
+    const I18N = {
+      en: {
+        techStackTitle: 'Tech Stack &amp; System Footprint',
+        stackTitle: 'Technology Stack',
+        subtitle: 'Live codebase breakdown, pinned stack versions, and Docker image sizes · measured 2026-12-20',
+        metricLines: 'Lines',
+        metricBytes: 'Bytes',
+        kpiCodeLabel: 'Source Codebase',
+        kpiCodeValLines: '17,144 lines',
+        kpiCodeValBytes: '762.0 KB',
+        kpiCodeMeta: '143 code files · 13,999 prod + 3,145 test',
+        kpiDockerLabel: 'Active Docker Stack',
+        kpiDockerMeta: '3 containers (runner + web + api) · GPU 31.5 GB',
+        kpiSubLabel: 'Architecture',
+        kpiSubVal: '5 Work Packages',
+        kpiSubMeta: 'worker · generation · server · viewer · client',
+        kpiVramLabel: 'Runtime GPU Budget',
+        kpiVramMeta: 'RTX 4060 8 GB target · 100% local, zero cloud',
+        langTitle: 'Programming Languages',
+        langSubLines: '143 files · 17,144 lines',
+        langSubBytes: '143 files · 762,040 bytes',
+        langFootnote: 'Also tracked (excluded from code %): <strong>18 JSON</strong> schema/config files (433 lines) · <strong>2 YAML</strong> Compose files (72 lines) · <strong>47 Markdown</strong> docs (2,862 lines)',
+        pkgTitle: 'Codebase by Work Package',
+        prodLbl: 'Production',
+        testLbl: 'Tests',
+        pkgFootnote: 'Bar width is proportional to total lines per package · automated unit/integration tests cover <strong>worker/</strong>, <strong>server/</strong>, <strong>generation/</strong>, and <strong>scripts/</strong>.',
+        dockerTitle: 'Docker Images &amp; Disk Footprint',
+        dockerSub: 'docker images &amp; docker system df -v · measured locally',
+        dockerActiveHead: 'Active Compose Stack — 32.25 GB Total',
+        volumeNote: '<strong>Persistent volume:</strong> <code>revivant-data</code> = <strong>2.5 GB</strong> (SQLite DB + original uploads + reconstructed scenes). Base image <code>revivant-worker:dev</code> (<strong>30.9 GB</strong>) shares <strong>30.94 GB</strong> with <code>revivant-server-gpu:local</code> — only <strong>+521 MB</strong> extra on disk.',
+        dockerLayerHead: 'Why is the GPU image 31.5 GB? (Layer Breakdown)',
+        layerNote: 'Measured via <code>docker history</code> on <code>revivant-server-gpu:local</code>. Listed layers represent the main components inside the image; Docker Desktop\'s containerd image store reports total on-disk footprint (unpacked layers + content blobs) as <strong>31.5 GB</strong> (exact: 31,460,513,393 bytes).',
+        footerRight: 'Source: git ls-files · manifests · docker images · docker history (2026-12-20)',
+        filesWord: 'files',
+        fileWord: 'file',
+        linesWord: 'lines'
+      },
+      tr: {
+        techStackTitle: 'Teknoloji Yığını ve Sistem Boyutu',
+        stackTitle: 'Teknoloji Yığını',
+        subtitle: 'Kod dağılımı, sabitlenmiş sürümler ve Docker image boyutları · ölçüm 2026-12-20',
+        metricLines: 'Satır',
+        metricBytes: 'Bayt',
+        kpiCodeLabel: 'Kaynak Kod Tabanı',
+        kpiCodeValLines: '17.144 satır',
+        kpiCodeValBytes: '762,0 KB',
+        kpiCodeMeta: '143 kod dosyası · 13.999 ürün + 3.145 test',
+        kpiDockerLabel: 'Aktif Docker Yığını',
+        kpiDockerMeta: '3 container (runner + web + api) · GPU 31,5 GB',
+        kpiSubLabel: 'Mimari',
+        kpiSubVal: '5 İş Paketi',
+        kpiSubMeta: 'worker · generation · server · viewer · client',
+        kpiVramLabel: 'Çalışma Anı GPU Bütçesi',
+        kpiVramMeta: 'RTX 4060 8 GB hedefi · %100 yerel, bulutsuz',
+        langTitle: 'Programlama Dilleri',
+        langSubLines: '143 dosya · 17.144 satır',
+        langSubBytes: '143 dosya · 762.040 bayt',
+        langFootnote: 'Ayrıca izlenen (kod % dışı): <strong>18 JSON</strong> şema/ayar dosyası (433 satır) · <strong>2 YAML</strong> Compose dosyası (72 satır) · <strong>47 Markdown</strong> doküman (2.862 satır)',
+        pkgTitle: 'İş Paketine Göre Kod Dağılımı',
+        prodLbl: 'Üretim',
+        testLbl: 'Testler',
+        pkgFootnote: 'Çubuk genişliği paketteki toplam satır sayısına orantılıdır · otomatik testler <strong>worker/</strong>, <strong>server/</strong>, <strong>generation/</strong> ve <strong>scripts/</strong> paketlerini kapsar.',
+        dockerTitle: 'Docker Image\'ları ve Disk Kullanımı',
+        dockerSub: 'docker images ve docker system df -v · yerel ölçüm',
+        dockerActiveHead: 'Aktif Compose Yığını — Toplam 32,25 GB',
+        volumeNote: '<strong>Kalıcı volume:</strong> <code>revivant-data</code> = <strong>2,5 GB</strong> (SQLite DB + orijinal yüklemeler + rekonstrüksiyon sahneleri). Temel image <code>revivant-worker:dev</code> (<strong>30,9 GB</strong>), <code>revivant-server-gpu:local</code> ile <strong>30,94 GB</strong> ortak katman paylaşır — diskte yalnızca <strong>+521 MB</strong> ek yer kaplar.',
+        dockerLayerHead: 'GPU image neden 31,5 GB? (Katman Dağılımı)',
+        layerNote: '<code>revivant-server-gpu:local</code> üzerinde <code>docker history</code> ile ölçüldü. Listelenen katmanlar image içindeki ana bileşenleri gösterir; Docker Desktop containerd deposu toplam disk boyutunu (açılmış katmanlar + bloblar) <strong>31,5 GB</strong> (tam: 31.460.513.393 bayt) olarak raporlar.',
+        footerRight: 'Kaynak: git ls-files · manifestler · docker images · docker history (2026-12-20)',
+        filesWord: 'dosya',
+        fileWord: 'dosya',
+        linesWord: 'satır'
+      }
+    };
+
+    const state = { lang: 'en', metric: 'lines', activeLangIdx: 0 };
+
+    function fmtNum(n) {
+      return n.toLocaleString(state.lang === 'tr' ? 'tr-TR' : 'en-US');
+    }
+
+    function fmtPct(pct) {
+      return state.lang === 'tr' ? pct.toFixed(1).replace('.', ',') + '%' : pct.toFixed(1) + '%';
+    }
+
+    function fmtBytesCompact(b) {
+      if (b >= 1000) return (b / 1000).toFixed(1).replace('.', state.lang === 'tr' ? ',' : '.') + ' KB';
+      return b + ' B';
+    }
+
+    function setCenter(idx) {
+      state.activeLangIdx = idx;
+      const total = LANGUAGES.reduce((s, d) => s + d[state.metric], 0);
+      const item = LANGUAGES[idx];
+      const pct = (item[state.metric] / total) * 100;
+      document.getElementById('donut-val').textContent = fmtPct(pct);
+      document.getElementById('donut-lbl').textContent = item.label[state.lang];
+
+      document.querySelectorAll('.donut-seg').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+        el.style.opacity = i === idx ? '1' : '0.86';
+      });
+      document.querySelectorAll('.legend-row').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+    }
+
+    function renderLanguages() {
+      const total = LANGUAGES.reduce((s, d) => s + d[state.metric], 0);
+      const t = I18N[state.lang];
+      document.getElementById('lang-sub').textContent = state.metric === 'lines' ? t.langSubLines : t.langSubBytes;
+
+      const svg = document.getElementById('lang-donut');
+      const bar = document.getElementById('lang-bar');
+      const legend = document.getElementById('lang-legend');
+
+      svg.innerHTML = '';
+      bar.innerHTML = '';
+      legend.innerHTML = '';
+
+      const r = 74;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      LANGUAGES.forEach((item, idx) => {
+        const val = item[state.metric];
+        const frac = val / total;
+        const pct = frac * 100;
+        const dash = Math.max(frac * circ, 1.2);
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', '100');
+        circle.setAttribute('cy', '100');
+        circle.setAttribute('r', String(r));
+        circle.setAttribute('fill', 'none');
+        circle.setAttribute('stroke', item.color);
+        circle.setAttribute('stroke-width', '24');
+        circle.setAttribute('stroke-dasharray', `${dash} ${circ}`);
+        circle.setAttribute('stroke-dashoffset', String(-offset));
+        circle.setAttribute('class', 'donut-seg');
+        circle.addEventListener('mouseenter', () => setCenter(idx));
+        circle.addEventListener('click', () => setCenter(idx));
+        svg.appendChild(circle);
+        offset += frac * circ;
+
+        const barSeg = document.createElement('div');
+        barSeg.className = 'lang-bar-seg';
+        barSeg.style.width = `${Math.max(pct, 0.5)}%`;
+        barSeg.style.background = item.color;
+        barSeg.title = `${item.label[state.lang]}: ${fmtPct(pct)}`;
+        barSeg.addEventListener('mouseenter', () => setCenter(idx));
+        bar.appendChild(barSeg);
+
+        const row = document.createElement('div');
+        row.className = 'legend-row';
+        row.innerHTML = `
+          <span class="swatch" style="background:${item.color}"></span>
+          <span class="legend-name">${item.label[state.lang]}</span>
+          <span class="legend-count">${state.metric === 'lines' ? fmtNum(item.lines) + ' ' + t.linesWord : fmtBytesCompact(item.bytes)} · ${item.files} ${item.files === 1 ? t.fileWord : t.filesWord}</span>
+          <span class="legend-pct">${fmtPct(pct)}</span>
+        `;
+        row.addEventListener('mouseenter', () => setCenter(idx));
+        row.addEventListener('click', () => setCenter(idx));
+        legend.appendChild(row);
+      });
+
+      setCenter(state.activeLangIdx);
+    }
+
+    function renderPackages() {
+      const list = document.getElementById('pkg-list');
+      const maxLines = Math.max(...PACKAGES.map(p => p.lines));
+      const t = I18N[state.lang];
+      list.innerHTML = '';
+
+      PACKAGES.forEach(p => {
+        const prodW = (p.prod / maxLines) * 100;
+        const testW = (p.test / maxLines) * 100;
+        const pct = state.metric === 'lines' ? p.linePct : p.bytePct;
+        const row = document.createElement('div');
+        row.className = 'pkg-row';
+        row.innerHTML = `
+          <div class="pkg-top">
+            <span class="pkg-name">
+              <span class="pkg-path">${p.path}</span>
+              <span class="pkg-role">${p.wp} · ${p.role[state.lang]}</span>
+            </span>
+            <span class="pkg-nums">
+              ${fmtNum(p.lines)} ${t.linesWord} (${p.test ? `${fmtNum(p.prod)} + ${fmtNum(p.test)}` : `${fmtNum(p.prod)}`}) · <strong>${fmtPct(pct)}</strong>
+            </span>
+          </div>
+          <div class="pkg-track" title="${p.path}: ${fmtNum(p.prod)} prod, ${fmtNum(p.test)} test">
+            <div class="pkg-fill-prod" style="width:${prodW}%"></div>
+            <div class="pkg-fill-test" style="width:${testW}%"></div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderDocker() {
+      const svcList = document.getElementById('service-list');
+      svcList.innerHTML = '';
+
+      DOCKER_SERVICES.forEach(s => {
+        const el = document.createElement('div');
+        el.className = 'service-item';
+        el.innerHTML = `
+          <div class="service-top">
+            <span class="service-img">${s.image}<span class="badge">${s.service}</span></span>
+            <span class="service-size">${state.lang === 'tr' ? s.sizeText.replace('.', ',') : s.sizeText} <span>(${fmtPct(s.pct)})</span></span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.max(s.pct, 1.4)}%; background:${s.color};"></div>
+          </div>
+          <div class="service-desc">${s.desc[state.lang]}</div>
+        `;
+        svcList.appendChild(el);
+      });
+
+      const layerList = document.getElementById('layer-list');
+      const maxGb = GPU_LAYERS[0].gb;
+      layerList.innerHTML = '';
+
+      GPU_LAYERS.forEach(l => {
+        const row = document.createElement('div');
+        row.className = 'layer-row';
+        const gbStr = state.lang === 'tr' ? l.gb.toFixed(2).replace('.', ',') + ' GB' : l.gb.toFixed(2) + ' GB';
+        row.innerHTML = `
+          <div class="layer-info">
+            <div class="layer-name"><span class="swatch" style="background:${l.color}"></span><span>${l.label[state.lang]}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(l.gb / maxGb) * 100}%; background:${l.color};"></div></div>
+          </div>
+          <div class="layer-gb">${gbStr}</div>
+        `;
+        layerList.appendChild(row);
+      });
+    }
+
+    function renderStack() {
+      const grid = document.getElementById('stack-grid');
+      grid.innerHTML = '';
+
+      STACK.forEach(s => {
+        const card = document.createElement('article');
+        card.className = 'stack-card';
+        card.style.setProperty('--wp-color', s.color);
+        const chipsHtml = s.chips.map(([name, ver]) =>
+          `<span class="chip">${name}${ver ? `<small>${ver}</small>` : ''}</span>`
+        ).join('');
+        card.innerHTML = `
+          <div>
+            <span class="stack-wp">${s.wp}</span>
+            <h3 class="stack-title">${s.title[state.lang]}</h3>
+          </div>
+          <div class="chip-wrap">${chipsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function applyText() {
+      const t = I18N[state.lang];
+      document.documentElement.setAttribute('lang', state.lang);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      document.getElementById('kpi-code-val').textContent =
+        state.metric === 'lines' ? t.kpiCodeValLines : t.kpiCodeValBytes;
+
+      document.getElementById('btn-lines').setAttribute('aria-pressed', String(state.metric === 'lines'));
+      document.getElementById('btn-bytes').setAttribute('aria-pressed', String(state.metric === 'bytes'));
+      document.getElementById('btn-en').setAttribute('aria-pressed', String(state.lang === 'en'));
+      document.getElementById('btn-tr').setAttribute('aria-pressed', String(state.lang === 'tr'));
+    }
+
+    function renderAll() {
+      applyText();
+      renderLanguages();
+      renderPackages();
+      renderDocker();
+      renderStack();
+    }
+
+    document.getElementById('btn-lines').addEventListener('click', () => { state.metric = 'lines'; renderAll(); });
+    document.getElementById('btn-bytes').addEventListener('click', () => { state.metric = 'bytes'; renderAll(); });
+    document.getElementById('btn-en').addEventListener('click', () => { state.lang = 'en'; renderAll(); });
+    document.getElementById('btn-tr').addEventListener('click', () => { state.lang = 'tr'; renderAll(); });
+
+    renderAll();
+  })();
+</script>
+</body>
+</html>
