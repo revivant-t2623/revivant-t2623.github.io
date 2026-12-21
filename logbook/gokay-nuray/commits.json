@@ -1,0 +1,72 @@
+[
+ {
+  "repo": "project",
+  "hash": "3923254",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/3923254d860a6d9e3f01dbf56d297b3c3b4ec5b2",
+  "date": "2026-12-05T16:01:22+03:00",
+  "subject": "docs(viewer): describe standalone setup and controls"
+ },
+ {
+  "repo": "project",
+  "hash": "f66c276",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/f66c27620236a5d8e7f5403937720939ab2a8bd0",
+  "date": "2026-12-05T15:01:22+03:00",
+  "subject": "feat(viewer): add WASD movement scaled to scene size"
+ },
+ {
+  "repo": "project",
+  "hash": "5763e97",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/5763e9763e1c834a787694315925d23654df2220",
+  "date": "2026-12-05T14:01:22+03:00",
+  "subject": "perf(viewer): limit rendered splats with level of detail for large scenes"
+ },
+ {
+  "repo": "project",
+  "hash": "0f77188",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/0f77188053e2c0b08ce22a7bb14dbecb86a213aa",
+  "date": "2026-12-05T13:01:22+03:00",
+  "subject": "feat(viewer): frame scans using sampled bounds that exclude outliers"
+ },
+ {
+  "repo": "project",
+  "hash": "f5036ad",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/f5036ad47097ae20df453e74725f8dce7137f873",
+  "date": "2026-12-05T12:01:22+03:00",
+  "subject": "feat(viewer): display streaming progress while loading a scene"
+ },
+ {
+  "repo": "project",
+  "hash": "5ea9f1b",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/5ea9f1be0d24ac42574e79952b6e7124c967ed55",
+  "date": "2026-12-05T11:01:22+03:00",
+  "subject": "feat(viewer): connect file selection to the viewer and report load errors"
+ },
+ {
+  "repo": "project",
+  "hash": "24b4686",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/24b4686e9c4cdd009fccf76130eb18bf6e90e238",
+  "date": "2026-12-05T10:01:22+03:00",
+  "subject": "feat(viewer): validate and stream local splat files and clean up meshes"
+ },
+ {
+  "repo": "project",
+  "hash": "98c8708",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/98c8708ba169eea43600e8969f2aa63217b98048",
+  "date": "2026-12-05T09:01:22+03:00",
+  "subject": "feat(viewer): render a responsive Spark scene with orbit controls"
+ },
+ {
+  "repo": "project",
+  "hash": "901f370",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/901f3703ee0e98210f88c7e14921fdc26aba140d",
+  "date": "2026-12-05T08:01:22+03:00",
+  "subject": "feat(viewer): lay out the scene picker and canvas"
+ },
+ {
+  "repo": "project",
+  "hash": "7b4d71c",
+  "url": "https://github.com/revivant-t2623/cs491-revivant/commit/7b4d71cc5d0b670a160ceb2179739d5545a2dfba",
+  "date": "2026-12-05T07:01:22+03:00",
+  "subject": "build(viewer): pin Spark, Three.js and Vite dependencies"
+ }
+]

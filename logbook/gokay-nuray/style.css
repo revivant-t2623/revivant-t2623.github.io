@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  --aqua: #52e5df;
+  --pink: #ff84aa;
+  --line: #29404d;
+  --dim: #abc1cc;
+  --mono: ui-monospace, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  width: min(100% - 36px, 1010px);
+  font: 15px/1.55 system-ui, sans-serif;
+  color: #effaff;
+  background:
+    radial-gradient(ellipse at top left, #137c8a24, transparent 50%),
+    linear-gradient(#18354042 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, #18354042 1px, transparent 1px) 0 0 / 32px 32px,
+    #09111b;
+}
+a { color: var(--aqua); text-decoration: none; }
+a:hover { color: white; text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+header, .title, .bar { display: flex; align-items: center; justify-content: space-between; }
+header, footer, time, dt, .more, .bar span, button, code {
+  font: 13px/1.5 var(--mono);
+}
+header, footer {
+  color: var(--dim);
+  padding: 20px 0;
+  letter-spacing: .05em;
+}
+header { border-bottom: 1px solid var(--line); }
+header span, time, .bar span { text-transform: uppercase; }
+footer { text-align: center; }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -.045em; margin: 18px 0; }
+.title svg { width: 24%; color: var(--aqua); }
+.profile { display: grid; grid-template-columns: 31% 1fr; gap: 22px; }
+section, .archive article, .archive #commits {
+  border: 1px solid var(--line);
+  background: #101e2a;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.scene {
+  position: relative;
+  background: radial-gradient(ellipse, #154553, transparent 72%), radial-gradient(#2c4454 1px, transparent 1px) center / 14px 14px, #0b1620;
+  border-bottom: 2px solid var(--aqua);
+}
+canvas { display: block; width: 100%; }
+.scene span { position: absolute; left: 12px; top: 6px; color: var(--pink); font: bold italic 26px var(--mono); }
+button {
+  position: absolute; bottom: 8px; right: 8px;
+  cursor: pointer; padding: 4px 8px; font-size: 11px;
+  border: 1px solid #52727f; border-radius: 4px; background: #09111b;
+}
+button:hover, button[aria-pressed=true] { color: var(--pink); border-color: currentColor; }
+.body, .bio, article { padding: 16px 20px; }
+.bio h2 { font-size: 24px; letter-spacing: -.03em; }
+.bio p, dt { color: var(--aqua); }
+.bio dl { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; align-items: baseline; }
+dd { margin: 0; font-size: 14px; }
+.bar {
+  background: linear-gradient(110deg,#174550,#192d40);
+  padding: 10px 20px;
+  font-size: 16px;
+  border-bottom: 1px solid #38606a;
+  box-shadow: inset 4px 0 #39c5bb;
+}
+.bar span, time { font-size: 12px; color: var(--dim); letter-spacing: .05em; }
+time, code { color: var(--pink); }
+article + article, #commits > div + div, section .more { border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 2px 0 4px; }
+p, li { color: #c2d3df; }
+.more { display: block; padding: 12px 20px; }
+#commits > div { display: flex; align-items: baseline; gap: 16px; padding: 13px 20px; }
+#commits time { margin-left: auto; color: var(--dim); white-space: nowrap; }
+.archive { max-width: 780px; }
+.archive main > p { margin-bottom: 22px; }
+.archive h2 { font-size: 21px; margin-top: 4px; color: var(--aqua); }
+ul { margin: 10px 0 4px; padding-left: 20px; }
+li + li { margin-top: 6px; }
+li::marker { color: var(--aqua); }
+article { scroll-margin-top: 18px; }
+article.selected { border-color: var(--aqua); }
+@media (max-width: 780px) {
+  .profile { display: block; }
+  .scene canvas { max-width: 340px; margin: auto; }
+  .title svg { display: none; }
+  header { font-size: 11px; }
+  #commits > div { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
+  #commits time { grid-area: 1 / 2; }
+  #commits a { grid-column: 1 / -1; }
+}

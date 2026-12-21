@@ -1,34 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gökay Nuray - Revivant logbook</title>
-<link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<style>
-  #log h2 { font-size: 18px; }
-  p.back { margin: 20px 0 0; }
-  #log pre { background: var(--soft); padding: 8px; overflow-x: auto; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gökay’s Logbook · Revivant</title>
+  <link rel="icon" href="../../assets/logo-mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logbook.js"></script>
+  <script defer src="scene.js"></script>
 </head>
 <body>
+<header>
+  <a href="../">← All logbooks</a>
+  <span>Revivant / T2623</span>
+</header>
 <main>
-  <div class="wrap">
-    <p class="back"><a href="../">&laquo; Back to all logbooks</a></p>
-    <header class="page">
-      <h1>Gökay Nuray</h1>
-      <p class="muted">CTO · WP4 · 3D viewer · <code>viewer/</code></p>
-    </header>
-    <div id="log"><p class="muted">Loading...</p></div>
+  <div class="title">
+    <h1>Gökay’s Logbook</h1>
+    <svg viewBox="0 0 240 48" aria-hidden="true">
+      <path d="M0 24H240" stroke="#365866"/>
+      <path stroke="currentColor" stroke-width="3" d="M3 22v4m7-8v12m7-10v8m7-12v16m7-21v26m7-31v36m7-28v20m7-14v8m7-12v16m7-12v8m7-5v2m7-8v14m7-22v30m7-19v8m7-14v20m7-31v42m7-35v28m7-23v18m7-14v10m7-8v6m7-11v16m7-21v26m7-22v18m7-15v12m7-10v8m7-6v4m7-11v18m7-24v30m7-20v10m7-12v14m7-16v18m7-13v8m7-7v6m7-4v2"/>
+      <path stroke="#ff618e" stroke-width="3" d="M108 3v42"/>
+    </svg>
+  </div>
+  <div class="profile">
+    <aside>
+      <section>
+        <div class="scene">
+          <canvas width="600" height="330" aria-hidden="true"></canvas>
+          <span>01</span>
+          <button type="button" aria-pressed="false">Show outliers</button>
+        </div>
+        <div class="bio">
+          <h2>Gökay Nuray</h2>
+          <p>CTO · WP4 · 3D viewer</p>
+          <dl>
+            <dt>Folder</dt><dd><code>viewer/</code></dd>
+            <dt>Stack</dt><dd>Spark, Three.js, Vite</dd>
+            <dt>Review</dt><dd>Berke Halavurt</dd>
+          </dl>
+        </div>
+      </section>
+      <section>
+        <h2 class="bar">Viewer notes</h2>
+        <p class="body">A few distant points can shrink a scan in the starting view. Toggle the outliers above to see why I used <a href="entries/#2026-12-05">trimmed bounds</a> for framing.</p>
+      </section>
+      <section>
+        <h2 class="bar">Milestones</h2>
+        <dl class="body">
+          <dt>05 Dec</dt><dd>Standalone viewer</dd>
+          <dt>07 Dec</dt><dd><a href="https://github.com/revivant-t2623/cs491-revivant/pull/43">PR #43 merged</a></dd>
+          <dt>18 Dec</dt><dd><a href="../../deliverables/T2623_Analysis_and_Requirements_Report.pdf">Requirements report</a></dd>
+          <dt>21 Dec</dt><dd>Demo · 15:40</dd>
+        </dl>
+      </section>
+    </aside>
+    <div>
+      <section>
+        <h2 class="bar">Latest entries <span id="entryCount"></span></h2>
+        <div id="entries">Loading entries…</div>
+        <a class="more" href="entries/">All entries →</a>
+      </section>
+      <section>
+        <h2 class="bar">Latest commits <span id="commitCount"></span></h2>
+        <div id="commits">Loading commits…</div>
+        <a class="more" href="commits/">All commits →</a>
+      </section>
+    </div>
   </div>
 </main>
-
-<footer class="site">
-  <div class="wrap">Edit <code>logbook/gokay-nuray/log.md</code> to add entries.</div>
-</footer>
-<script src="../logbook.js"></script>
+<footer>Gökay Nuray · CS491 · Fall 2026</footer>
 </body>
 </html>
